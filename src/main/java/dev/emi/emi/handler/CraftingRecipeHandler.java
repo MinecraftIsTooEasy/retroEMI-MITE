@@ -4,8 +4,8 @@ import com.google.common.collect.Lists;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.VanillaEmiRecipeCategories;
 import dev.emi.emi.api.recipe.handler.StandardRecipeHandler;
-import net.minecraft.ContainerWorkbench;
-import net.minecraft.Slot;
+import net.minecraft.inventory.ContainerWorkbench;
+import net.minecraft.inventory.Slot;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;

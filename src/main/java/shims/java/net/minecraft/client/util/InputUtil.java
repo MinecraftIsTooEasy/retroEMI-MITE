@@ -3,8 +3,8 @@ package shims.java.net.minecraft.client.util;
 import com.google.common.collect.Maps;
 import shims.java.net.minecraft.text.Text;
 import shims.java.org.lwjgl.glfw.GLFW;
-import net.minecraft.StringTranslate;
-import org.lwjgl.input.Keyboard;
+import net.minecraft.util.StringTranslate;
+import org.lwjglx.input.Keyboard;
 
 import java.util.HashMap;
 import java.util.Map;

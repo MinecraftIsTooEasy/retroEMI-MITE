@@ -1,6 +1,6 @@
 package shims.java.net.minecraft.util;
 
-import net.minecraft.CrashReport;
+import net.minecraft.crash.CrashReport;
 
 public class CrashException extends RuntimeException {
     private final CrashReport report;

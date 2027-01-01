@@ -1,9 +1,9 @@
 package shims.java.net.minecraft.util;
 
-import net.minecraft.EntitySheep;
-import net.minecraft.ItemDye;
+import net.minecraft.entity.passive.EntitySheep;
+import net.minecraft.item.ItemDye;
 
-import static net.minecraft.BlockColored.getBlockFromDye;
+import static net.minecraft.block.BlockColored.getBlockFromDye;
 
 public enum DyeColor {
 	WHITE,

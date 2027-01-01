@@ -11,7 +11,7 @@ import dev.emi.emi.com.unascribed.qdcss.QDCSS;
 import shims.java.com.unascribed.retroemi.RetroEMI;
 import shims.java.net.minecraft.client.util.InputUtil;
 import shims.java.org.lwjgl.glfw.GLFW;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 
 import java.io.File;
 import java.io.FileWriter;

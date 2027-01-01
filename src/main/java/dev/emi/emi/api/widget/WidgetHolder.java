@@ -6,7 +6,7 @@ import dev.emi.emi.api.stack.EmiStack;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
 import shims.java.net.minecraft.text.OrderedText;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 
 import java.util.List;
 import java.util.Random;

@@ -1,15 +1,16 @@
 package dev.emi.emi.api;
 
+import net.minecraft.world.item.crafting.RecipeManager;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.Comparison;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.serializer.EmiIngredientSerializer;
-import net.minecraft.Container;
-import net.minecraft.CraftingManager;
-import net.minecraft.GuiScreen;
-import net.minecraft.ResourceLocation;
+import net.minecraft.inventory.Container;
+import net.minecraft.item.crafting.CraftingManager;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.util.ResourceLocation;
 import org.jetbrains.annotations.ApiStatus;
 import shims.java.net.minecraft.text.Text;
 
@@ -23,6 +24,11 @@ public interface EmiRegistry {
 	 * @return The vanilla recipe manager, for iterating recipe types.
 	 */
 	CraftingManager getRecipeManager();
+
+	/** Fish recipe generation used for this EMI reload, including data pack overrides. */
+	default RecipeManager getFishRecipeManager() {
+		return RecipeManager.current();
+	}
 	
 	/**
 	 * Adds a recipe category.

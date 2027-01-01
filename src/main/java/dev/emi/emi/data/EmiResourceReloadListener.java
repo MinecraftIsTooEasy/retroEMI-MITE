@@ -1,6 +1,6 @@
 package dev.emi.emi.data;
 
-import net.minecraft.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 
 public interface EmiResourceReloadListener {
 	

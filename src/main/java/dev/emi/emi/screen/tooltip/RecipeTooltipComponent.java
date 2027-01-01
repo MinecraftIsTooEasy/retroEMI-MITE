@@ -3,7 +3,7 @@ package dev.emi.emi.screen.tooltip;
 import dev.emi.emi.EmiRenderHelper;
 import dev.emi.emi.runtime.EmiDrawContext;
 import dev.emi.emi.api.recipe.EmiRecipe;
-import net.minecraft.FontRenderer;
+import net.minecraft.client.gui.FontRenderer;
 
 public class RecipeTooltipComponent implements EmiTooltipComponent {
 	private final EmiRecipe recipe;

@@ -1,15 +1,16 @@
 pluginManagement {
     repositories {
-        mavenLocal()
         maven {
-            name = 'Fabric'
-            url = 'https://maven.fabricmc.net/'
-        }
-        maven {
-            name = 'ModdedMITE'
             url = 'https://maven.limingzxc.top/repository/maven-public/'
+            content {
+                includeModule 'fish-loom', 'fish-loom.gradle.plugin'
+                includeModule 'org.moddedmite', 'fish-loom'
+            }
         }
+        maven { url = 'https://maven.fabricmc.net/' }
         mavenCentral()
         gradlePluginPortal()
     }
 }
+
+rootProject.name = 'retroEMI-MITE'

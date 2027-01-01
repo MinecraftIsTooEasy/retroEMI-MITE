@@ -1,8 +1,8 @@
 package dev.emi.emi.api.recipe.handler;
 
 import dev.emi.emi.api.recipe.EmiPlayerInventory;
-import net.minecraft.Container;
-import net.minecraft.GuiContainer;
+import net.minecraft.inventory.Container;
+import net.minecraft.client.gui.inventory.GuiContainer;
 import org.jetbrains.annotations.ApiStatus;
 
 public class EmiCraftContext<T extends Container> {

@@ -3,7 +3,7 @@ package dev.emi.emi.api.render;
 import dev.emi.emi.EmiRenderHelper;
 import dev.emi.emi.runtime.EmiDrawContext;
 import shims.java.net.minecraft.client.gui.DrawContext;
-import net.minecraft.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 
 public class EmiTexture implements EmiRenderable {
 	public static final EmiTexture SLOT = new EmiTexture(EmiRenderHelper.WIDGETS, 0, 0, 18, 18);

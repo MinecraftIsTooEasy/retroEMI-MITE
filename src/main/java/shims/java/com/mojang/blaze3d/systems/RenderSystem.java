@@ -2,9 +2,8 @@ package shims.java.com.mojang.blaze3d.systems;
 
 import static org.lwjgl.opengl.GL11.*;
 
-import moddedmite.emi.api.EMIResourceLocation;
-import net.minecraft.Minecraft;
-import net.minecraft.ResourceLocation;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.ResourceLocation;
 import shims.java.net.minecraft.client.util.math.MatrixStack;
 
 public class RenderSystem {

@@ -23,7 +23,11 @@ import shims.java.net.minecraft.client.util.math.MatrixStack;
 import shims.java.net.minecraft.client.util.math.Vec2i;
 import shims.java.net.minecraft.text.Style;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.*;
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.client.renderer.Tessellator;
 import org.lwjgl.opengl.GL11;
 
 import java.text.DecimalFormat;

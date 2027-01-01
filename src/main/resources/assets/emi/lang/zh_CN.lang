@@ -680,3 +680,5 @@ screen.emi.runegate.page.tooltip_key=快捷键：Ctrl+G
 mite.portal.obsidian.info=传送门目的地由所处维度与门框正下方方块决定。\n主世界未接触基岩：返回世界出生点。\n主世界接触基岩：前往地下世界。\n地下世界接触地幔：前往下界。\n地下世界未接触基岩：返回主世界。\n下界：返回地下世界。\n门框正下方 4 格中任意 1 格满足即可。
 mite.runestone.mithril.info=秘银符文门（16 子类）：Nul, Quas, Por, An, Nox, Flam, Vas, Des, Ort, Tym, Corp, Lor, Mani, Jux, Ylem, Sanct。\n四角必须全部为秘银符文石，混用材质会视为普通传送门。\nSeed = LL + (LR << 4) + (UL << 8) + (UR << 12)，metadata 范围 0-15。\n符文门目的地固定，遇海洋最多重投 4 次。\n符文门优先级高于普通地狱/地下世界传送门规则。\n按 Ctrl+G 打开符文门计算器。
 mite.runestone.adamantium.info=艾德曼符文门与秘银符文门共用 16 个子类名称与相同种子公式。\n四角必须全部为艾德曼符文石，混用材质会视为普通传送门。\n艾德曼传送域更大，并排除半径一半内的随机点。\n符文门目的地固定，遇海洋最多重投 4 次。\n按 Ctrl+G 打开符文门计算器。
+
+emi.cooking.heat=最低火力：%s

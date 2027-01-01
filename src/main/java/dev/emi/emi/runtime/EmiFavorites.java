@@ -20,7 +20,7 @@ import dev.emi.emi.api.stack.serializer.EmiIngredientSerializer;
 import shims.java.net.minecraft.util.JsonHelper;
 import it.unimi.dsi.fastutil.objects.Object2LongLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
-import net.minecraft.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 
 import java.util.AbstractList;
 import java.util.List;
@@ -54,7 +54,7 @@ public class EmiFavorites {
 				JsonObject json = el.getAsJsonObject();
 				EmiRecipe recipe = null;
 				if (JsonHelper.hasString(json, "recipe")) {
-					recipe = EmiApi.getRecipeManager().getRecipe(new ResourceLocation(JsonHelper.getString(json, "recipe")));
+					recipe = EmiApi.getRecipeManager().getRecipe(new ResourceLocation(JsonHelper.getString(json, "recipe"), false));
 				}
 				if (JsonHelper.hasElement(json, "stack")) {
 					EmiIngredient ingredient = EmiIngredientSerializer.getDeserialized(json.get("stack"));

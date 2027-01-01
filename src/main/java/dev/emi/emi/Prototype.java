@@ -1,7 +1,7 @@
 package dev.emi.emi;
 
-import net.minecraft.Item;
-import net.minecraft.ItemStack;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 
 public record Prototype(Item item, int meta) {
 

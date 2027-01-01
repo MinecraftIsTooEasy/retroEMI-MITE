@@ -4,8 +4,8 @@ import dev.emi.emi.EmiPort;
 import shims.java.com.unascribed.retroemi.RetroEMI;
 import shims.java.net.minecraft.client.gui.widget.TextFieldWidget;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.FontRenderer;
-import net.minecraft.Minecraft;
+import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.Minecraft;
 
 public class ConfigSearch {
 	public final ConfigSearchWidgetField field;

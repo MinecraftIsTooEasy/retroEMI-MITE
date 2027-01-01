@@ -4,9 +4,9 @@ import dev.emi.emi.runtime.EmiDrawContext;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.FontRenderer;
-import net.minecraft.ItemStack;
-import net.minecraft.Minecraft;
+import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.client.Minecraft;
 
 import java.util.Arrays;
 import java.util.List;

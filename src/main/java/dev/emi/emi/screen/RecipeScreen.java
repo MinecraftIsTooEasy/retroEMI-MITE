@@ -28,9 +28,9 @@ import shims.java.net.minecraft.client.gui.DrawContext;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
 import shims.java.net.minecraft.text.Text;
 import shims.java.org.lwjgl.glfw.GLFW;
-import net.minecraft.GuiContainer;
-import net.minecraft.Minecraft;
-import net.minecraft.ResourceLocation;
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;

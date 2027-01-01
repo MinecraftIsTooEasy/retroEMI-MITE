@@ -1,6 +1,6 @@
 package shims.java.org.lwjgl.glfw;
 
-import org.lwjgl.input.Keyboard;
+import org.lwjglx.input.Keyboard;
 
 public class GLFW {
 

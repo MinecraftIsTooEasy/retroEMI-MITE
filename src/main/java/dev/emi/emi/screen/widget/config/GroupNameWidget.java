@@ -6,7 +6,7 @@ import dev.emi.emi.runtime.EmiDrawContext;
 import shims.java.net.minecraft.client.gui.DrawContext;
 import shims.java.net.minecraft.client.gui.Element;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.Minecraft;
+import net.minecraft.client.Minecraft;
 
 import java.util.List;
 

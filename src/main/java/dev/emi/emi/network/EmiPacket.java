@@ -1,8 +1,8 @@
 package dev.emi.emi.network;
 
 import shims.java.net.minecraft.network.PacketByteBuf;
-import net.minecraft.EntityPlayer;
-import net.minecraft.ResourceLocation;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.ResourceLocation;
 
 public interface EmiPacket {
 	

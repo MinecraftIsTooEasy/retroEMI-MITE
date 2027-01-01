@@ -1,12 +1,12 @@
 package dev.emi.emi.data;
 
 import dev.emi.emi.registry.EmiTags;
-import net.minecraft.ResourceLocation;
-import net.minecraft.ResourceManager;
-import net.minecraft.ResourceManagerReloadListener;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.client.resources.ResourceManager;
+import net.minecraft.client.resources.ResourceManagerReloadListener;
 
 public class EmiTagExclusionsLoader implements EmiResourceReloadListener, ResourceManagerReloadListener {
-	private static final ResourceLocation ID = new ResourceLocation("emi", "tag_exclusions");
+	private static final ResourceLocation ID = new ResourceLocation("emi", "tag_exclusions", false);
 	
 	@Override
 	public ResourceLocation getEmiId() {

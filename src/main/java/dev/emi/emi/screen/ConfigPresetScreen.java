@@ -17,7 +17,7 @@ import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
 import shims.java.net.minecraft.client.gui.widget.ButtonWidget;
 import shims.java.net.minecraft.text.Text;
 import shims.java.org.lwjgl.glfw.GLFW;
-import net.minecraft.Minecraft;
+import net.minecraft.client.Minecraft;
 
 import java.lang.reflect.Field;
 import java.util.List;

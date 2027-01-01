@@ -10,8 +10,8 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
-import net.minecraft.EntityPlayer;
-import net.minecraft.Minecraft;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.client.Minecraft;
 
 import java.util.List;
 

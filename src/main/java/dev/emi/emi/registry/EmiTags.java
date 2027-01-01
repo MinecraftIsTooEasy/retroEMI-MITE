@@ -17,17 +17,17 @@ import dev.emi.emi.api.stack.TagEmiIngredient;
 import shims.java.net.minecraft.tag.TagKey;
 import shims.java.net.minecraft.tag.WildcardItemTag;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.Item;
-import net.minecraft.ItemStack;
-import net.minecraft.ResourceLocation;
-import net.minecraft.StringTranslate;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.StringTranslate;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
 public class EmiTags {
-	public static final ResourceLocation HIDDEN_FROM_RECIPE_VIEWERS = new ResourceLocation("c", "hidden_from_recipe_viewers");
+	public static final ResourceLocation HIDDEN_FROM_RECIPE_VIEWERS = new ResourceLocation("c", "hidden_from_recipe_viewers", false);
 	private static final Map<TagKey<?>, ResourceLocation> MODELED_TAGS = Maps.newHashMap();
 	private static final Map<Set<?>, List<TagKey<?>>> CACHED_TAGS = Maps.newHashMap();
 	private static final Map<TagKey<?>, List<?>> TAG_VALUES = Maps.newHashMap();

@@ -7,13 +7,12 @@ import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.VanillaEmiRecipeCategories;
 import dev.emi.emi.api.recipe.handler.EmiCraftContext;
 import dev.emi.emi.api.recipe.handler.StandardRecipeHandler;
-import moddedmite.emi.api.EMIInventoryCrafting;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.Container;
-import net.minecraft.ContainerPlayer;
-import net.minecraft.ContainerWorkbench;
-import net.minecraft.Slot;
+import net.minecraft.inventory.Container;
+import net.minecraft.inventory.ContainerPlayer;
+import net.minecraft.inventory.ContainerWorkbench;
+import net.minecraft.inventory.Slot;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -90,12 +89,12 @@ public class InventoryRecipeHandler implements StandardRecipeHandler<ContainerPl
 		int h = 0;
 		EmiCraftingRecipe ecr = null;
 		if (sh instanceof ContainerWorkbench arsh) {
-			w = ((EMIInventoryCrafting)arsh.craft_matrix).getInventoryWidth();
-			h = arsh.craft_matrix.getSizeInventory() / ((EMIInventoryCrafting)arsh.craft_matrix).getInventoryWidth();
+			w = arsh.craft_matrix.inventoryWidth;
+			h = arsh.craft_matrix.getSizeInventory() / arsh.craft_matrix.inventoryWidth;
 		}
 		if (sh instanceof ContainerPlayer arsh) {
-			w = ((EMIInventoryCrafting)arsh.craft_matrix).getInventoryWidth();
-			h = arsh.craft_matrix.getSizeInventory() / ((EMIInventoryCrafting)arsh.craft_matrix).getInventoryWidth();
+			w = arsh.craft_matrix.inventoryWidth;
+			h = arsh.craft_matrix.getSizeInventory() / arsh.craft_matrix.inventoryWidth;
 		}
 		if (recipe instanceof EmiCraftingRecipe crafting) {
 			ecr = crafting;

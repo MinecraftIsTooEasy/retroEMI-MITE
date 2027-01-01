@@ -6,7 +6,7 @@ import dev.emi.emi.api.widget.Bounds;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.widget.Widget;
 import shims.java.net.minecraft.client.gui.DrawContext;
-import net.minecraft.Minecraft;
+import net.minecraft.client.Minecraft;
 
 public class RecipeButtonWidget extends Widget {
 	protected final EmiRecipe recipe;

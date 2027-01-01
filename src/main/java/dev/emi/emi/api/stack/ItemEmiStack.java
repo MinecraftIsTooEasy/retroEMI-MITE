@@ -10,7 +10,7 @@ import dev.emi.emi.runtime.EmiDrawContext;
 import dev.emi.emi.screen.StackBatcher;
 import dev.emi.emi.api.render.EmiRender;
 import moddedmite.emi.util.ModIdentifier;
-import net.xiaoyu233.fml.FishModLoader;
+import net.xiaoyu233.fml.FishLoader;
 import shims.java.com.unascribed.retroemi.ItemStacks;
 import shims.java.com.unascribed.retroemi.RetroEMI;
 import shims.java.net.minecraft.client.gui.DrawContext;
@@ -19,7 +19,14 @@ import shims.java.net.minecraft.client.render.VertexConsumerProvider;
 import shims.java.net.minecraft.text.Text;
 import shims.java.net.minecraft.util.Formatting;
 import shims.java.net.minecraft.util.NumericIdentifier;
-import net.minecraft.*;
+import net.minecraft.item.ItemBlock;
+import net.minecraft.client.renderer.ItemRenderer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.client.renderer.RenderHelper;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.inventory.Slot;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.List;
@@ -170,7 +177,7 @@ public class ItemEmiStack extends EmiStack implements StackBatcher.Batchable {
 //			String namespace = EmiPort.getItemRegistry().getId(stack.getItem()).getNamespace();
 //			String mod = EmiUtil.getModName(namespace);
 //			list.add(TooltipComponent.of(EmiLang.literal(mod, Formatting.BLUE, Formatting.ITALIC)));
-			if (!FishModLoader.hasMod("better_tips")) {
+			if (!FishLoader.hasMod("better_tips")) {
 				if (EmiConfig.appendModId || EmiConfig.appendItemModId)
 					list.add(TooltipComponent.of(Text.literal(ModIdentifier.getMod(stack)).formatted(Formatting.BLUE, Formatting.ITALIC)));
 			}

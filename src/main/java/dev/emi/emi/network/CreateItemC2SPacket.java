@@ -4,7 +4,11 @@ import dev.emi.emi.runtime.EmiLog;
 import shims.java.com.unascribed.retroemi.ItemStacks;
 import shims.java.com.unascribed.retroemi.RetroEMI;
 import shims.java.net.minecraft.network.PacketByteBuf;
-import net.minecraft.*;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.network.packet.Packet103SetSlot;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.entity.player.ServerPlayer;
 
 public class CreateItemC2SPacket implements EmiPacket {
 	private final int mode;

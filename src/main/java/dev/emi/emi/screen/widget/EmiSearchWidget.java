@@ -16,8 +16,8 @@ import shims.java.net.minecraft.text.MutableText;
 import shims.java.net.minecraft.text.Style;
 import shims.java.net.minecraft.util.Formatting;
 import shims.java.org.lwjgl.glfw.GLFW;
-import net.minecraft.FontRenderer;
-import net.minecraft.Tessellator;
+import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.renderer.Tessellator;
 import org.lwjgl.opengl.GL11;
 
 import java.awt.*;

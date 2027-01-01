@@ -2,8 +2,8 @@ package dev.emi.emi.api.widget;
 
 import dev.emi.emi.runtime.EmiDrawContext;
 import shims.java.net.minecraft.client.gui.DrawContext;
-import net.minecraft.Minecraft;
-import net.minecraft.ResourceLocation;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.ResourceLocation;
 
 /**
  * Similar to MCMeta animated

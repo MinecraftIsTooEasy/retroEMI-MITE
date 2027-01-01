@@ -10,10 +10,10 @@ import shims.java.com.mojang.blaze3d.systems.RenderSystem;
 import shims.java.net.minecraft.client.gui.DrawContext;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.EntityPlayer;
-import net.minecraft.Minecraft;
-import net.minecraft.NBTTagCompound;
-import net.minecraft.ResourceLocation;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
 import java.util.List;
@@ -100,7 +100,7 @@ class ChessEmiStack extends EmiStack {
 	
 	@Override
 	public ResourceLocation getId() {
-		return new ResourceLocation("emi:/chess/" + position);
+		return new ResourceLocation("emi:/chess/" + position, false);
 	}
 	
 	@Override

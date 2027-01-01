@@ -11,10 +11,10 @@ import dev.emi.emi.api.widget.WidgetHolder;
 import dev.emi.emi.runtime.EmiDrawContext;
 import moddedmite.emi.api.recipe.MITEEmiRecipeCategories;
 import moddedmite.emi.screen.RunegateCalculatorScreen;
-import net.minecraft.Block;
-import net.minecraft.ItemStack;
-import net.minecraft.Minecraft;
-import net.minecraft.ResourceLocation;
+import net.minecraft.block.Block;
+import net.minecraft.item.ItemStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 import shims.java.net.minecraft.client.gui.DrawContext;
 
@@ -45,7 +45,7 @@ public class EmiRunegateCalculatorRecipe implements EmiRecipe {
 
 	@Override
 	public @Nullable ResourceLocation getId() {
-		return new ResourceLocation("mite", "runegate/calculator");
+		return new ResourceLocation("mite", "runegate/calculator", false);
 	}
 
 	@Override

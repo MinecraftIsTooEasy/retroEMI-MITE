@@ -1,6 +1,6 @@
 package moddedmite.emi.util;
 
-import net.minecraft.Enchantment;
+import net.minecraft.enchantment.Enchantment;
 
 import java.util.Arrays;
 import java.util.Objects;

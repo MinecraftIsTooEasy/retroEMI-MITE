@@ -2,9 +2,9 @@ package dev.emi.emi.network;
 
 import dev.emi.emi.chess.EmiChess;
 import shims.java.net.minecraft.network.PacketByteBuf;
-import net.minecraft.EntityPlayer;
-import net.minecraft.ResourceLocation;
-import net.minecraft.ServerPlayer;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.entity.player.ServerPlayer;
 
 public abstract class EmiChessPacket implements EmiPacket {
 	protected final String uuid;

@@ -12,10 +12,11 @@ import dev.emi.emi.api.widget.WidgetHolder;
 import java.util.ArrayList;
 import java.util.List;
 
-import moddedmite.emi.api.EMIItemStack;
-import net.minecraft.Item;
-import net.minecraft.ItemStack;
-import net.minecraft.ResourceLocation;
+import net.minecraft.item.Item;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
 
 public class EmiAnvilDisenchantRecipe
         implements EmiRecipe {
@@ -83,7 +84,8 @@ public class EmiAnvilDisenchantRecipe
 
     private ItemStack getTool() {
         ItemStack stack = new ItemStack(this.tool);
-        stack.setEnchanted();
+        stack.setTagCompound(new NBTTagCompound());
+        stack.stackTagCompound.setTag("ench", new NBTTagList("ench"));
         return stack;
     }
 

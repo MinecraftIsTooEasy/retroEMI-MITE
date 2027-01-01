@@ -4,7 +4,7 @@ import dev.emi.emi.Prototype;
 import dev.emi.emi.registry.EmiPluginContainer;
 import dev.emi.emi.api.EmiRegistry;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
-import net.minecraft.ItemStack;
+import net.minecraft.item.ItemStack;
 
 import java.nio.file.Path;
 import java.util.List;

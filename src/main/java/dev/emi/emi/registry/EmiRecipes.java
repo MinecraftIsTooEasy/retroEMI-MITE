@@ -4,6 +4,9 @@ import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import dev.emi.emi.EmiPort;
+import dev.emi.emi.recipe.EmiShapedRecipe;
+import dev.emi.emi.recipe.EmiShapelessRecipe;
+import dev.emi.emi.recipe.EmiCookingRecipe;
 import dev.emi.emi.EmiUtil;
 import dev.emi.emi.config.EmiConfig;
 import dev.emi.emi.data.EmiData;
@@ -20,8 +23,8 @@ import dev.emi.emi.api.stack.ListEmiIngredient;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectArraySet;
-import net.minecraft.ResourceLocation;
-import net.minecraft.StringTranslate;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.StringTranslate;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -134,6 +137,23 @@ public class EmiRecipes {
 						duplicateIds.put(id, duplicateIds.getOrDefault(id, 1) + 1);
 					} else {
 						byId.put(id, recipe);
+					}
+				}
+			}
+
+			// Existing defaults and saved recipe trees use the pre-Fish IDs. Give real IDs priority.
+			for (EmiRecipe recipe : recipes) {
+				if (recipe instanceof EmiShapedRecipe shaped) {
+					byId.putIfAbsent(shaped.legacyId(), recipe);
+				} else if (recipe instanceof EmiShapelessRecipe shapeless) {
+					byId.putIfAbsent(shapeless.legacyId(), recipe);
+				} else if (recipe instanceof EmiCookingRecipe && recipe.getId() != null
+						&& recipe.getId().getResourcePath().startsWith("native/smelting/")
+						&& recipe.getId().getResourceDomain().equals("minecraft")) {
+					var inputs = recipe.getInputs().getFirst().getEmiStacks();
+					if (!inputs.isEmpty()) {
+						int item = inputs.getFirst().getItemStack().itemID;
+						byId.putIfAbsent(new ResourceLocation("minecraft", "furnace/" + item, false), recipe);
 					}
 				}
 			}

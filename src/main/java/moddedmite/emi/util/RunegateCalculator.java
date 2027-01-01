@@ -1,8 +1,8 @@
 package moddedmite.emi.util;
 
-import net.minecraft.BiomeGenBase;
-import net.minecraft.Material;
-import net.minecraft.World;
+import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraft.block.material.Material;
+import net.minecraft.world.World;
 
 import java.util.ArrayList;
 import java.util.Comparator;

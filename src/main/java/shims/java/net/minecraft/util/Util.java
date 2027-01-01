@@ -2,7 +2,6 @@ package shims.java.net.minecraft.util;
 
 import dev.emi.emi.runtime.EmiLog;
 import moddedmite.emi.platform.fish.EmiAgnosFish;
-import net.xiaoyu233.fml.FishModLoader;
 
 import java.time.Duration;
 import java.time.Instant;

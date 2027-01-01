@@ -14,13 +14,20 @@ import dev.emi.emi.api.recipe.EmiInfoRecipe;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import moddedmite.emi.api.recipe.MITEEmiRecipeCategories;
-import moddedmite.rustedironcore.api.event.Handlers;
 import dev.emi.emi.api.render.EmiTexture;
+import dev.emi.emi.api.render.EmiRenderable;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
-import moddedmite.rustedironcore.api.event.listener.ITooltipListener;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.*;
+import net.minecraft.block.Block;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.EnchantmentData;
+import net.minecraft.item.crafting.IRecipe;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemMattock;
+import net.minecraft.item.ItemMeat;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
 
 import java.util.*;
 import java.util.function.Supplier;
@@ -46,10 +53,6 @@ public class MITEPlugin implements EmiPlugin {
 //		}));
 	}
 	
-	//Executed in the EMIPlugin instead of here as iterating through all recipes *twice* isn't ideal. Only here for clarity.
-	public static void addCustomIRecipes(IRecipe recipe, EmiRegistry registry) {
-	}
-	
 	private static void addRecipeSafe(EmiRegistry registry, Supplier<EmiRecipe> supplier) {
 		try {
 			registry.addRecipe(supplier.get());
@@ -66,16 +69,20 @@ public class MITEPlugin implements EmiPlugin {
 		}
 	}
 	
+	private static EmiRenderable simpleIcon(String id, EmiStack fallback) {
+		if (!id.equals("food") && !id.equals("enchant")) return fallback;
+		return new EmiTexture(new ResourceLocation("emi", "textures/simple_icons/" + id + ".png"),
+				0, 0, 16, 16, 16, 16, 16, 16);
+	}
+
 	public static EmiRecipeCategory category(String id, EmiStack icon) {
-		return new EmiRecipeCategory(new ResourceLocation("MITE", id), icon,
-				new EmiTexture(new ResourceLocation("emi", "textures/simple_icons/" + id + ".png"), 0, 0, 16, 16, 16, 16, 16, 16));
+		return new EmiRecipeCategory(new ResourceLocation("MITE", id, false), icon, simpleIcon(id, icon));
 	}
-	
+
 	public static EmiRecipeCategory category(String id, EmiStack icon, Comparator<EmiRecipe> comp) {
-		return new EmiRecipeCategory(new ResourceLocation("MITE", id), icon,
-				new EmiTexture(new ResourceLocation("emi", "textures/simple_icons/" + id + ".png"), 0, 0, 16, 16, 16, 16, 16, 16), comp);
+		return new EmiRecipeCategory(new ResourceLocation("MITE", id, false), icon, simpleIcon(id, icon), comp);
 	}
-	
+
 	@SuppressWarnings("unchecked")
 	@Override
 	public void register(EmiRegistry registry) {
@@ -199,7 +206,6 @@ public class MITEPlugin implements EmiPlugin {
 				registry.removeEmiStacks(EmiStack.of(Item.referencedBook));
 				registry.removeEmiStacks(EmiStack.of(Item.fragsNetherspawn));
 				registry.removeEmiStacks(EmiStack.of(Item.thrownWeb));
-				registry.removeEmiStacks(EmiStack.of(Item.genericFood));
 			}
 		}
 	}
@@ -207,29 +213,6 @@ public class MITEPlugin implements EmiPlugin {
 	private void addInfoRecipes(EmiRegistry registry) {
 		info(registry, Block.gravel, 0, "mite.gravel.info");
 		addRunegateInfoRecipes(registry);
-
-		for (Item it : Item.itemsList) {
-			if (it != null) {
-				ItemStack stack = it.getItemStackForStatsIcon();
-				List<String> tooltip = new ArrayList<>();
-				try {
-					Handlers.Tooltip.onTooltipHead(stack, tooltip, null, true, null);
-					Handlers.Tooltip.onTooltipNeck(stack, tooltip, null, true, null);
-					Handlers.Tooltip.onTooltipBody(stack, tooltip, null, true, null);
-					Handlers.Tooltip.onTooltipWaist(stack, tooltip, null, true, null);
-					Handlers.Tooltip.onTooltipTail(stack, tooltip, null, true, null);
-
-					if (!tooltip.isEmpty()) {
-						List<Text> textList = tooltip.stream().map(Text::literal).collect(Collectors.toList());
-
-						registry.addRecipe(new EmiInfoRecipe(List.of(EmiStack.of(stack)), textList,
-								new ResourceLocation("ric", "item_info/" + it.getUnlocalizedName())));
-					}
-				} catch (Exception e) {
-					EmiReloadLog.warn("Failed to get tooltip for item: " + it.getUnlocalizedName(), e);
-				}
-			}
-		}
 
 		// Enchantment
 		Arrays.stream(Enchantment.enchantmentsList)
@@ -259,9 +242,9 @@ public class MITEPlugin implements EmiPlugin {
 		}
 
 		registry.addRecipe(new EmiInfoRecipe(mithrilRunestones, List.of(Text.translatable("mite.runestone.mithril.info")),
-				new ResourceLocation("mite", "info/runestone_mithril")));
+				new ResourceLocation("mite", "info/runestone_mithril", false)));
 		registry.addRecipe(new EmiInfoRecipe(adamantiumRunestones, List.of(Text.translatable("mite.runestone.adamantium.info")),
-				new ResourceLocation("mite", "info/runestone_adamantium")));
+				new ResourceLocation("mite", "info/runestone_adamantium", false)));
 	}
 	
 	private void info(EmiRegistry registry, Item item, String info) {
@@ -287,9 +270,9 @@ public class MITEPlugin implements EmiPlugin {
 	private void addWorldRecipes(EmiRegistry registry) {
 		for (Item item : Item.itemsList) {
 			if (item instanceof ItemMattock itemMattock)
-				addRecipeSafe(registry, () -> basicWorld(EmiStack.of(Block.dirt), EmiStack.of(itemMattock), EmiStack.of(Block.tilledField), new ResourceLocation("mite", item + "/tilling")));
+				addRecipeSafe(registry, () -> basicWorld(EmiStack.of(Block.dirt), EmiStack.of(itemMattock), EmiStack.of(Block.tilledField), new ResourceLocation("mite", item + "/tilling", false)));
 			if (item instanceof ItemMeat meat && !meat.is_cooked && meat != Item.rottenFlesh)
-				addRecipeSafe(registry, () -> basicWorld(EmiStack.of(meat), EmiStack.of(Block.fire), EmiStack.of(meat.getCookedItem()), new ResourceLocation("mite", item + String.valueOf(item.itemID) + "/barbecue")));
+				addRecipeSafe(registry, () -> basicWorld(EmiStack.of(meat), EmiStack.of(Block.fire), EmiStack.of(meat.getCookedItem()), new ResourceLocation("mite", item + String.valueOf(item.itemID) + "/barbecue", false)));
 		}
 	}
 }

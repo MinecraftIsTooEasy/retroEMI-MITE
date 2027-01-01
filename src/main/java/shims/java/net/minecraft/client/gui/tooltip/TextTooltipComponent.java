@@ -1,7 +1,7 @@
 package shims.java.net.minecraft.client.gui.tooltip;
 
 
-import net.minecraft.FontRenderer;
+import net.minecraft.client.gui.FontRenderer;
 
 public class TextTooltipComponent implements TooltipComponent {
 	private final String text;

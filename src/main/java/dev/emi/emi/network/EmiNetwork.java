@@ -1,17 +1,17 @@
 package dev.emi.emi.network;
 
-import net.minecraft.ResourceLocation;
-import net.minecraft.ServerPlayer;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.entity.player.ServerPlayer;
 
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 public class EmiNetwork {
-	public static final ResourceLocation FILL_RECIPE = new ResourceLocation("emi:fill_recipe");
-	public static final ResourceLocation CREATE_ITEM = new ResourceLocation("emi:create_item");
-	public static final ResourceLocation COMMAND = new ResourceLocation("emi:command");
-	public static final ResourceLocation CHESS = new ResourceLocation("emi:chess");
-	public static final ResourceLocation PING = new ResourceLocation("emi:ping");
+	public static final ResourceLocation FILL_RECIPE = new ResourceLocation("emi:fill_recipe", false);
+	public static final ResourceLocation CREATE_ITEM = new ResourceLocation("emi:create_item", false);
+	public static final ResourceLocation COMMAND = new ResourceLocation("emi:command", false);
+	public static final ResourceLocation CHESS = new ResourceLocation("emi:chess", false);
+	public static final ResourceLocation PING = new ResourceLocation("emi:ping", false);
 	private static BiConsumer<ServerPlayer, EmiPacket> clientSender;
 	private static Consumer<EmiPacket> serverSender;
 	

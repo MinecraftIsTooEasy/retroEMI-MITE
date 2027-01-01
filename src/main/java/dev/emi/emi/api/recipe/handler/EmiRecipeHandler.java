@@ -7,8 +7,8 @@ import dev.emi.emi.api.widget.Widget;
 import shims.java.net.minecraft.client.gui.DrawContext;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.Container;
-import net.minecraft.GuiContainer;
+import net.minecraft.inventory.Container;
+import net.minecraft.client.gui.inventory.GuiContainer;
 
 import java.util.Collections;
 import java.util.List;

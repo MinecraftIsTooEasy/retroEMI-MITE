@@ -2,7 +2,7 @@ package shims.java.net.minecraft.client.gui.tooltip;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.Tessellator;
+import net.minecraft.client.renderer.Tessellator;
 
 public class TooltipBackgroundRenderer {
     public static final int field_41688 = 12;

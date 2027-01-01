@@ -32,10 +32,10 @@ import shims.java.net.minecraft.text.MutableText;
 import shims.java.net.minecraft.text.Text;
 import shims.java.net.minecraft.util.Formatting;
 import shims.java.org.lwjgl.glfw.GLFW;
-import net.minecraft.GuiContainer;
-import net.minecraft.GuiScreen;
-import net.minecraft.MathHelper;
-import net.minecraft.Minecraft;
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.util.MathHelper;
+import net.minecraft.client.Minecraft;
 
 import java.util.Comparator;
 import java.util.List;

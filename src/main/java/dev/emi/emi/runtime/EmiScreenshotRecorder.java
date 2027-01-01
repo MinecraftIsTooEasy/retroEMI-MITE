@@ -9,9 +9,7 @@ import javax.imageio.ImageIO;
 
 import dev.emi.emi.EmiPort;
 import dev.emi.emi.config.EmiConfig;
-import net.minecraft.ChatClickData;
-import net.minecraft.ChatLine;
-import net.minecraft.Minecraft;
+import net.minecraft.client.Minecraft;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 import shims.java.net.minecraft.text.ClickEvent;

@@ -3,8 +3,8 @@ package dev.emi.emi.search;
 import com.google.common.collect.Sets;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.config.EmiConfig;
-import net.minecraft.Minecraft;
-import net.xiaoyu233.fml.FishModLoader;
+import net.minecraft.client.Minecraft;
+import net.xiaoyu233.fml.FishLoader;
 import shims.java.net.minecraft.text.Text;
 
 import java.util.Objects;
@@ -22,9 +22,10 @@ public class PinyinQuery extends Query {
     @Override
     public boolean matches(EmiStack stack) {
         boolean contains = false;
-        if (FishModLoader.hasMod("pinin") && EmiConfig.searchNameByPinyin && Objects.equals(Minecraft.theMinecraft.gameSettings.language, "zh_CN")) {
+        if (FishLoader.hasMod("pinin") && EmiConfig.searchNameByPinyin && Objects.equals(Minecraft.theMinecraft.gameSettings.language, "zh_CN")) {
             try {
-                contains = me.towdium.pinin.PinyinMatch.contains(PinyinQuery.getText(stack).getString(), this.name);
+                contains = (boolean) Class.forName("me.towdium.pinin.PinyinMatch")
+                        .getMethod("contains", String.class, String.class).invoke(null, PinyinQuery.getText(stack).getString(), this.name);
             }
             catch (Exception ignored) {
             }

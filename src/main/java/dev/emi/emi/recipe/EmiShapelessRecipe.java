@@ -1,20 +1,15 @@
 package dev.emi.emi.recipe;
 
+import net.minecraft.util.ResourceLocation;
 import dev.emi.emi.EmiPort;
 import dev.emi.emi.api.recipe.EmiCraftingRecipe;
 import dev.emi.emi.api.stack.EmiStack;
-import dev.emi.emi.api.widget.WidgetHolder;
-import dev.emi.emi.config.EmiConfig;
-import moddedmite.emi.api.EMIShapelessRecipes;
 import shims.java.com.unascribed.retroemi.RetroEMI;
-import shims.java.net.minecraft.text.MutableText;
 import shims.java.net.minecraft.util.SyntheticIdentifier;
-import net.minecraft.IRecipe;
-import net.minecraft.ItemStack;
-import net.minecraft.Material;
-import net.minecraft.ShapelessRecipes;
+import net.minecraft.item.ItemStack;
+import net.minecraft.block.material.Material;
+import net.minecraft.item.crafting.ShapelessRecipes;
 
-import java.text.DecimalFormat;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -22,13 +17,21 @@ public class EmiShapelessRecipe extends EmiCraftingRecipe {
 
 	private final ShapelessRecipes shapeless_recipe;
 
-	public EmiShapelessRecipe(EMIShapelessRecipes recipe, ShapelessRecipes shapelessRecipes, float craftingDifficulty) {
-		super(((List<ItemStack>) recipe.getRecipeItems()).stream().map(RetroEMI::wildcardIngredient).collect(Collectors.toList()),
-				EmiStack.of(EmiPort.getOutput((IRecipe) recipe)), new SyntheticIdentifier(recipe), recipe.getSecondaryOutput(null), craftingDifficulty);
-        EmiShapedRecipe.setRemainders(input, (IRecipe) recipe);
-		this.shapeless_recipe = shapelessRecipes;
+	public EmiShapelessRecipe(ShapelessRecipes recipe, float craftingDifficulty) {
+		this(recipe, craftingDifficulty, new SyntheticIdentifier(recipe));
 	}
 
+	public EmiShapelessRecipe(ShapelessRecipes recipe, float craftingDifficulty, ResourceLocation id) {
+		super(((List<ItemStack>) recipe.recipeItems).stream().map(RetroEMI::wildcardIngredient).collect(Collectors.toList()),
+				EmiStack.of(EmiPort.getOutput(recipe)), id, null, craftingDifficulty);
+        EmiShapedRecipe.setRemainders(input, recipe);
+		this.shapeless_recipe = recipe;
+	}
+
+
+	public ResourceLocation legacyId() {
+		return new SyntheticIdentifier(shapeless_recipe);
+	}
 
 	@Override
 	public Material getCraftLevel() {

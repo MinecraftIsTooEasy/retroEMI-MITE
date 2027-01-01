@@ -6,10 +6,10 @@ import dev.emi.emi.network.FillRecipeC2SPacket;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.handler.StandardRecipeHandler;
 import net.fabricmc.api.ClientModInitializer;
-import net.minecraft.Container;
-import net.minecraft.GuiContainer;
-import net.minecraft.ItemStack;
-import net.minecraft.Slot;
+import net.minecraft.inventory.Container;
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.inventory.Slot;
 
 import java.util.List;
 

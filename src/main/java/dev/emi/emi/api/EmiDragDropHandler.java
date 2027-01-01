@@ -5,9 +5,12 @@ import com.google.common.collect.Maps;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.runtime.EmiDrawContext;
 import dev.emi.emi.api.widget.Bounds;
-import moddedmite.emi.api.EMIGuiContainerCreative;
 import shims.java.net.minecraft.client.gui.DrawContext;
-import net.minecraft.*;
+import net.minecraft.inventory.Container;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.inventory.Slot;
 
 import java.util.Collection;
 import java.util.List;
@@ -109,7 +112,7 @@ public interface EmiDragDropHandler<T extends Gui> {
 				TriConsumer<T, Slot, EmiIngredient> consumer) {
 			Map<Bounds, Consumer<EmiIngredient>> map = Maps.newHashMap();
 			for (Slot slot : slots.apply(t)) {
-				map.put(new Bounds(((EMIGuiContainerCreative) t).getGuiLeft() + slot.xDisplayPosition - 1, ((EMIGuiContainerCreative) t).getGuiTop() + slot.yDisplayPosition - 1, 18, 18),
+				map.put(new Bounds(t.guiLeft + slot.xDisplayPosition - 1, t.guiTop + slot.yDisplayPosition - 1, 18, 18),
 						i -> consumer.accept(t, slot, i));
 			}
 			return map;

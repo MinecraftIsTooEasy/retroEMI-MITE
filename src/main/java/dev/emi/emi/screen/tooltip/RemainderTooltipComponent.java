@@ -7,7 +7,7 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import shims.java.net.minecraft.text.Text;
 import shims.java.net.minecraft.util.Formatting;
-import net.minecraft.FontRenderer;
+import net.minecraft.client.gui.FontRenderer;
 
 import java.util.List;
 

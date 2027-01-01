@@ -33,17 +33,7 @@
       "dev.emi.emi.VanillaPlugin",
       "moddedmite.emi.MITEPlugin"
     ],
-    "nei": [],
-    "modmenu": [
-      "dev.emi.emi.compat.EmiModMenu"
-    ]
-  },
-  "custom": {
-    "loom:injected_interfaces": {
-      "net/minecraft/ItemStack": [
-        "moddedmite/emi/api/EMIItemStack"
-      ]
-    }
+    "nei": []
   },
   "mixins": [
     "emi.mixins.json"
@@ -51,8 +41,9 @@
   "accessWidener": "emi.accesswidener",
   "depends": {
     "minecraft": "1.6.4-mite",
-    "fishmodloader": ">=3.4.0",
-    "rusted_iron_core": ">=1.3.5"
+    "fishloader": ">=4.2.3",
+    "mite": "${mite}",
+    "java": ">=25"
   },
   "suggests": {
     "waila": ">=2.0.0",

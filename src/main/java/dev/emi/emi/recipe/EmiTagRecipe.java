@@ -10,7 +10,7 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.stack.TagEmiIngredient;
 import shims.java.net.minecraft.tag.TagKey;
-import net.minecraft.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 
 import java.util.List;
 
@@ -47,6 +47,6 @@ public class EmiTagRecipe extends EmiIngredientRecipe {
 	
 	@Override
 	public ResourceLocation getId() {
-		return new ResourceLocation("emi", "tag/" + key.getFlavor() + "/" + EmiUtil.subId(key.id()));
+		return new ResourceLocation("emi", "tag/" + key.getFlavor() + "/" + EmiUtil.subId(key.id()), false);
 	}
 }

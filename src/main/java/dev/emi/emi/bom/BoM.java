@@ -17,7 +17,7 @@ import dev.emi.emi.api.stack.TagEmiIngredient;
 import dev.emi.emi.api.stack.serializer.EmiIngredientSerializer;
 import shims.java.com.unascribed.retroemi.RetroEMI;
 import shims.java.net.minecraft.util.JsonHelper;
-import net.minecraft.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 
 import java.util.Map;
 import java.util.Set;
@@ -90,13 +90,13 @@ public class BoM {
 		disabledRecipes.clear();
 		JsonArray disabled = JsonHelper.getArray(object, "disabled", new JsonArray());
 		for (JsonElement el : disabled) {
-			ResourceLocation id = new ResourceLocation(el.getAsString());
+			ResourceLocation id = new ResourceLocation(el.getAsString(), false);
 			EmiRecipe recipe = EmiApi.getRecipeManager().getRecipe(id);
 			disabledRecipes.add(recipe);
 		}
 		JsonArray added = JsonHelper.getArray(object, "added", new JsonArray());
 		for (JsonElement el : added) {
-			ResourceLocation id = new ResourceLocation(el.getAsString());
+			ResourceLocation id = new ResourceLocation(el.getAsString(), false);
 			EmiRecipe recipe = EmiApi.getRecipeManager().getRecipe(id);
 			if (recipe != null && !disabledRecipes.contains(recipe)) {
 				for (EmiStack output : recipe.getOutputs()) {
@@ -106,7 +106,7 @@ public class BoM {
 		}
 		JsonObject resolutions = JsonHelper.getObject(object, "resolutions", new JsonObject());
 		for (String key : resolutions.entrySet().stream().map(Map.Entry::getKey).toList()) {
-			ResourceLocation id = new ResourceLocation(key);
+			ResourceLocation id = new ResourceLocation(key, false);
 			EmiRecipe recipe = EmiApi.getRecipeManager().getRecipe(id);
 			if (recipe != null && JsonHelper.hasArray(resolutions, key)) {
 				JsonArray arr = JsonHelper.getArray(resolutions, key);

@@ -1,6 +1,6 @@
 package moddedmite.emi.api;
 
-import net.minecraft.IInventory;
+import net.minecraft.inventory.IInventory;
 
 public interface EMISlotCrafting {
     default IInventory getCraftMatrix() {

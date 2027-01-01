@@ -1,13 +1,13 @@
 package shims.java.net.minecraft.util;
 
-import net.minecraft.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 
 public class NumericIdentifier extends ResourceLocation {
 
 	private final int id;
 	
 	public NumericIdentifier(int id) {
-		super("id", Integer.toString(id));
+		super("id", Integer.toString(id), false);
 		this.id = id;
 	}
 

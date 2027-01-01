@@ -5,7 +5,7 @@ import dev.emi.emi.runtime.EmiDrawContext;
 import dev.emi.emi.api.widget.Bounds;
 import dev.emi.emi.api.widget.Widget;
 import shims.java.net.minecraft.client.gui.DrawContext;
-import net.minecraft.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 
 public class RecipeBackground extends Widget {
 	private static final ResourceLocation TEXTURE = new ResourceLocation("emi", "textures/gui/background.png");

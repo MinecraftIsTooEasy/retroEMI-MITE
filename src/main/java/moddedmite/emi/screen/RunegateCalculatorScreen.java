@@ -6,7 +6,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.emi.emi.EmiPort;
 import moddedmite.emi.util.RunegateCalculator;
-import net.minecraft.GuiScreen;
+import net.minecraft.client.gui.GuiScreen;
 import shims.java.com.unascribed.retroemi.REMIScreen;
 import shims.java.net.minecraft.client.gui.DrawContext;
 import shims.java.net.minecraft.client.gui.widget.ButtonWidget;

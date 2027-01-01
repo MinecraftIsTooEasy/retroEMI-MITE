@@ -1,7 +1,6 @@
 package dev.emi.emi.config;
 
 import dev.emi.emi.EmiPort;
-import net.minecraft.EnumChatFormatting;
 import shims.java.net.minecraft.text.Text;
 import shims.java.net.minecraft.util.Formatting;
 

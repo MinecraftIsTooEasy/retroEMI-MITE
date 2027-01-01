@@ -27,9 +27,9 @@ import shims.java.net.minecraft.client.gui.widget.TextFieldWidget;
 import shims.java.net.minecraft.client.util.InputUtil;
 import shims.java.net.minecraft.text.Text;
 import shims.java.org.lwjgl.glfw.GLFW;
-import net.minecraft.GuiScreen;
-import net.minecraft.Minecraft;
-import net.minecraft.StringTranslate;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.StringTranslate;
 
 import java.lang.reflect.Field;
 import java.util.Arrays;

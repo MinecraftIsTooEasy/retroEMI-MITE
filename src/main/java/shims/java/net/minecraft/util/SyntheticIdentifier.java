@@ -5,10 +5,12 @@ import dev.emi.emi.api.recipe.EmiCraftingRecipe;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import moddedmite.emi.recipe.EmiFoodRecipe;
-import moddedmite.emi.api.EMIShapedRecipes;
-import moddedmite.emi.api.EMIShapelessRecipes;
 import shims.java.net.minecraft.nbt.StringNbtReader;
-import net.minecraft.*;
+import net.minecraft.block.Block;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.item.crafting.ShapedRecipes;
+import net.minecraft.item.crafting.ShapelessRecipes;
 
 import java.util.Arrays;
 import java.util.List;
@@ -18,21 +20,21 @@ import java.util.stream.Stream;
 public class SyntheticIdentifier extends ResourceLocation {
 	
 	public SyntheticIdentifier(Object o) {
-		super(generateId(o));
+		super(generateId(o), false);
 	}
 	
 	public SyntheticIdentifier(Object o, String tail) {
-		super(generateId(o) + tail);
+		super(generateId(o) + tail, false);
 	}
 	
 	private static String generateId(Object o) {
 		if (o == null) {
 			return "null:null";
 		} else if (o instanceof ShapedRecipes sr) {
-			return "shaped:/" + ((EMIShapedRecipes)sr).getRecipeWidth() + "x" + ((EMIShapedRecipes)sr).getRecipeHeight() + "/" + describeFlat(((EMIShapedRecipes)sr).getRecipeItems()) + "/" +
+			return "shaped:/" + sr.recipeWidth + "x" + sr.recipeHeight + "/" + describeFlat(sr.recipeItems) + "/" +
 					describe(sr.getRecipeOutput());
 		} else if (o instanceof ShapelessRecipes sr) {
-			return "shapeless:/" + describeFlat(((EMIShapelessRecipes)sr).getRecipeItems()) + "/" + describe(sr.getRecipeOutput());
+			return "shapeless:/" + describeFlat(sr.recipeItems) + "/" + describe(sr.getRecipeOutput());
 		} else if (o instanceof EmiCraftingRecipe cr) {
 			return "crafting:/" + describeFlat(cr.getInputs()) + "/" + describe(cr.getOutputs());
 		} else if (o instanceof EmiFoodRecipe fr) {

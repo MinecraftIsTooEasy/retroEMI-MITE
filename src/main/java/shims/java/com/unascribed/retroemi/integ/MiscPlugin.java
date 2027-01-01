@@ -1,8 +1,8 @@
 package shims.java.com.unascribed.retroemi.integ;
 
-import net.minecraft.Block;
-import net.minecraft.Item;
-import net.minecraft.ResourceLocation;
+import net.minecraft.block.Block;
+import net.minecraft.item.Item;
+import net.minecraft.util.ResourceLocation;
 import shims.java.com.unascribed.retroemi.NamedEmiPlugin;
 
 import dev.emi.emi.api.EmiRegistry;
@@ -21,7 +21,7 @@ public class MiscPlugin implements NamedEmiPlugin {
         EmiStack lavaCatalyst = lava.copy().setRemainder(lava);
 
         registry.addRecipe(EmiWorldInteractionRecipe.builder()
-                .id(new ResourceLocation("emi", "/world/fluid_interaction/minecraft/obsidian_glitch"))
+                .id(new ResourceLocation("emi", "/world/fluid_interaction/minecraft/obsidian_glitch", false))
                 .leftInput(waterCatalyst)
                 .rightInput(EmiStack.of(Item.redstone), false, (sw) -> {
                     sw.appendTooltip(Text.literal(String.valueOf('\u00a7') + "6Build a cobblestone generator, and put redstone dust where the cobblestone would generate."));

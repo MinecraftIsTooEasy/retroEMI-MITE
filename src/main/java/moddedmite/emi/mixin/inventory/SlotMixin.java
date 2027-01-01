@@ -1,8 +1,8 @@
 package moddedmite.emi.mixin.inventory;
 
 import moddedmite.emi.api.EMISlot;
-import net.minecraft.IInventory;
-import net.minecraft.Slot;
+import net.minecraft.inventory.IInventory;
+import net.minecraft.inventory.Slot;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -20,7 +20,7 @@ public class SlotMixin implements EMISlot {
         return this.slotIndex;
     }
 
-    @Inject(method = "<init>(Lnet/minecraft/IInventory;IIIZ)V", at = @At("RETURN"))
+    @Inject(method = "<init>(Lnet/minecraft/inventory/IInventory;IIIZ)V", at = @At("RETURN"))
     public void setUnLocked(IInventory inventory, int slot_index, int display_x, int display_y, boolean accepts_large_items, CallbackInfo ci) {
         this.locked = false;
     }

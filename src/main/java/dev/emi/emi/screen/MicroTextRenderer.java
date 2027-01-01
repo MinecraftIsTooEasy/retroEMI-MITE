@@ -7,7 +7,7 @@ import dev.emi.emi.config.FluidUnit;
 import dev.emi.emi.runtime.EmiDrawContext;
 import it.unimi.dsi.fastutil.chars.Char2ObjectMap;
 import it.unimi.dsi.fastutil.chars.Char2ObjectOpenHashMap;
-import net.minecraft.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 import shims.java.com.mojang.blaze3d.systems.RenderSystem;
 
 public class MicroTextRenderer {

@@ -5,16 +5,16 @@ import shims.java.com.unascribed.retroemi.ItemStacks;
 import shims.java.net.minecraft.client.gui.DrawContext;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.ItemStack;
-import net.minecraft.NBTTagCompound;
-import net.minecraft.ResourceLocation;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.ResourceLocation;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.List;
 
 @ApiStatus.Internal
 public class EmptyEmiStack extends EmiStack {
-	private static final ResourceLocation ID = new ResourceLocation("emi", "empty");
+	private static final ResourceLocation ID = new ResourceLocation("emi", "empty", false);
 	
 	@Override
 	public EmiStack getRemainder() {

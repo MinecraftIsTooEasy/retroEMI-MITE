@@ -6,7 +6,11 @@ import dev.emi.emi.runtime.EmiLog;
 import shims.java.com.unascribed.retroemi.ItemStacks;
 import shims.java.com.unascribed.retroemi.RetroEMI;
 import shims.java.net.minecraft.network.PacketByteBuf;
-import net.minecraft.*;
+import net.minecraft.inventory.Container;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.inventory.Slot;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;

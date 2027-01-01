@@ -8,7 +8,7 @@ import dev.emi.emi.screen.EmiScreen;
 import dev.emi.emi.screen.EmiScreenManager;
 import dev.emi.emi.api.EmiExclusionArea;
 import shims.java.com.unascribed.retroemi.RetroEMI;
-import net.minecraft.GuiScreen;
+import net.minecraft.client.gui.GuiScreen;
 
 import java.util.List;
 import java.util.Map;

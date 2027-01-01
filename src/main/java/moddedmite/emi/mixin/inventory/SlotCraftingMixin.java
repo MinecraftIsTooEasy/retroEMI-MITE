@@ -2,10 +2,10 @@ package moddedmite.emi.mixin.inventory;
 
 import shims.java.com.unascribed.retroemi.REMIMixinHooks;
 import moddedmite.emi.api.EMISlotCrafting;
-import net.minecraft.EntityPlayer;
-import net.minecraft.IInventory;
-import net.minecraft.ItemStack;
-import net.minecraft.SlotCrafting;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.inventory.IInventory;
+import net.minecraft.item.ItemStack;
+import net.minecraft.inventory.SlotCrafting;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -23,7 +23,7 @@ public class SlotCraftingMixin implements EMISlotCrafting {
         return this.craftMatrix;
     }
 
-    @Inject(method = "onCrafting(Lnet/minecraft/ItemStack;)V", at = @At("HEAD"))
+    @Inject(method = "onCrafting(Lnet/minecraft/item/ItemStack;)V", at = @At("HEAD"))
     private void onCraftRenderEMI(ItemStack par1ItemStack, CallbackInfo ci) {
         REMIMixinHooks.onCrafting(this.thePlayer, this.craftMatrix);
     }

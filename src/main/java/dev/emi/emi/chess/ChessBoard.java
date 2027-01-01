@@ -1,7 +1,7 @@
 package dev.emi.emi.chess;
 
 import com.google.common.collect.Lists;
-import net.minecraft.MathHelper;
+import net.minecraft.util.MathHelper;
 
 import java.util.List;
 import java.util.stream.Collectors;

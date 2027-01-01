@@ -11,9 +11,9 @@ import dev.emi.emi.api.widget.WidgetHolder;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
 import shims.java.net.minecraft.text.Text;
 import shims.java.net.minecraft.util.SyntheticIdentifier;
-import net.minecraft.Item;
-import net.minecraft.ItemStack;
-import net.minecraft.ResourceLocation;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;

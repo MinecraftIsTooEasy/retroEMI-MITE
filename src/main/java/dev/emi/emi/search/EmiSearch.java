@@ -16,13 +16,13 @@ import dev.emi.emi.api.stack.Comparison;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import moddedmite.emi.util.ModIdentifier;
-import net.xiaoyu233.fml.FishModLoader;
+import net.xiaoyu233.fml.FishLoader;
 import shims.java.com.unascribed.retroemi.RetroEMI;
 import shims.java.net.minecraft.client.search.SuffixArray;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.Minecraft;
-import net.minecraft.ResourceLocation;
-import net.minecraft.StringTranslate;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.StringTranslate;
 
 import java.util.List;
 import java.util.Objects;
@@ -207,7 +207,7 @@ public class EmiSearch {
 						constructors.add(QueryType.MOD.queryConstructor);
 						regexConstructors.add(QueryType.MOD.regexQueryConstructor);
 					}
-					if (EmiConfig.searchNameByPinyin && Objects.equals(Minecraft.theMinecraft.gameSettings.language, "zh_CN") && FishModLoader.hasMod("pinin")) {
+					if (EmiConfig.searchNameByPinyin && Objects.equals(Minecraft.theMinecraft.gameSettings.language, "zh_CN") && FishLoader.hasMod("pinin")) {
 						constructors.add(QueryType.PINYIN.queryConstructor);
 						regexConstructors.add(QueryType.PINYIN.regexQueryConstructor);
 					}

@@ -13,7 +13,6 @@ import dev.emi.emi.input.EmiBind;
 import dev.emi.emi.input.EmiInput;
 import dev.emi.emi.network.CreateItemC2SPacket;
 import dev.emi.emi.network.EmiNetwork;
-import dev.emi.emi.platform.EmiClient;
 import dev.emi.emi.registry.*;
 import dev.emi.emi.runtime.*;
 import dev.emi.emi.screen.tooltip.RecipeTooltipComponent;
@@ -29,8 +28,6 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.stack.EmiStackInteraction;
 import moddedmite.emi.screen.RunegateCalculatorScreen;
-import moddedmite.emi.api.EMIGuiTextField;
-import moddedmite.emi.api.EMIPlayerControllerMP;
 import shims.java.com.mojang.blaze3d.systems.RenderSystem;
 import shims.java.com.unascribed.retroemi.ItemStacks;
 import shims.java.com.unascribed.retroemi.RetroEMI;
@@ -42,7 +39,15 @@ import shims.java.net.minecraft.client.util.math.MatrixStack;
 import shims.java.net.minecraft.text.Text;
 import shims.java.net.minecraft.util.Formatting;
 import shims.java.org.lwjgl.glfw.GLFW;
-import net.minecraft.*;
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.gui.inventory.GuiContainerCreative;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.GuiTextField;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.MathHelper;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.Render;
+import net.minecraft.client.gui.ScaledResolution;
 import org.jetbrains.annotations.Nullable;
 
 import java.awt.*;
@@ -1038,7 +1043,7 @@ public class EmiScreenManager {
 				}
 				try {
 					if (f.get(parent) instanceof GuiTextField wtf) {
-						if (((EMIGuiTextField) wtf).getIsEnabled() && wtf.isFocused()) {
+						if (wtf.isEnabled && wtf.isFocused()) {
 							return true;
 						}
 					}
@@ -1657,35 +1662,38 @@ public class EmiScreenManager {
 					EmiRenderHelper.drawSlotHightlight(context, hx, hy, ENTRY_SIZE, ENTRY_SIZE);
 				}
 				context.push();
-				context.matrices().translate(0, 0, 100);
-				outer:
-				for (int yo = 0; yo < this.th; yo++) {
-					for (int xo = 0; xo < this.getWidth(yo); xo++) {
-						if (i >= stacks.size()) {
-							break outer;
-						}
-						int cx = this.getX(xo, yo);
-						int cy = this.getY(xo, yo);
-						EmiIngredient stack = stacks.get(i++);
-						batcher.render(stack, context.raw(), cx + 1, cy + 1, delta);
-						if (getType() == SidebarType.INDEX) {
-							if (EmiConfig.editMode) {
-								if (EmiHidden.isHidden(stack)) {
-									glEnable(GL_DEPTH_TEST);
-									context.fill(cx, cy, ENTRY_SIZE, ENTRY_SIZE, 0x33ff0000);
-								}
+				try {
+					context.matrices().translate(0, 0, 100);
+					outer:
+					for (int yo = 0; yo < this.th; yo++) {
+						for (int xo = 0; xo < this.getWidth(yo); xo++) {
+							if (i >= stacks.size()) {
+								break outer;
 							}
-							else if (EmiConfig.highlightDefaulted) {
-								if (BoM.getRecipe(stack) != null) {
-									glEnable(GL_DEPTH_TEST);
-									context.fill(cx, cy, ENTRY_SIZE, ENTRY_SIZE, 0x3300ff00);
+							int cx = this.getX(xo, yo);
+							int cy = this.getY(xo, yo);
+							EmiIngredient stack = stacks.get(i++);
+							batcher.render(stack, context.raw(), cx + 1, cy + 1, delta);
+							if (getType() == SidebarType.INDEX) {
+								if (EmiConfig.editMode) {
+									if (EmiHidden.isHidden(stack)) {
+										glEnable(GL_DEPTH_TEST);
+										context.fill(cx, cy, ENTRY_SIZE, ENTRY_SIZE, 0x33ff0000);
+									}
+								}
+								else if (EmiConfig.highlightDefaulted) {
+									if (BoM.getRecipe(stack) != null) {
+										glEnable(GL_DEPTH_TEST);
+										context.fill(cx, cy, ENTRY_SIZE, ENTRY_SIZE, 0x3300ff00);
+									}
 								}
 							}
 						}
 					}
+					batcher.draw();
+				} finally {
+					context.pop();
 				}
-				batcher.draw();
-				context.pop();
 			}
 		}
 		

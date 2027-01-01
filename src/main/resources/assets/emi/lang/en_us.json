@@ -308,6 +308,7 @@
   "emi.chess.multiplayer.unavailable": "%s can't play chess",
 
   "emi.cooking.experience": "%s XP",
+  "emi.cooking.heat": "Minimum heat: %s",
   "emi.cooking.time": "%s Seconds",
   "emi.grinding.experience": "%s - %s XP",
   "emi.fuel_time.items": "Smelts %s item(s)",

@@ -1,7 +1,7 @@
 package shims.java.net.minecraft.nbt;
 
-import net.minecraft.CompressedStreamTools;
-import net.minecraft.NBTTagCompound;
+import net.minecraft.nbt.CompressedStreamTools;
+import net.minecraft.nbt.NBTTagCompound;
 
 import java.util.Base64;
 

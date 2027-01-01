@@ -13,7 +13,7 @@ import dev.emi.emi.input.EmiInput;
 import dev.emi.emi.registry.EmiRecipeFiller;
 import dev.emi.emi.widget.RecipeButtonWidget;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
-import net.minecraft.GuiContainer;
+import net.minecraft.client.gui.inventory.GuiContainer;
 import org.jetbrains.annotations.ApiStatus;
 
 import java.util.List;

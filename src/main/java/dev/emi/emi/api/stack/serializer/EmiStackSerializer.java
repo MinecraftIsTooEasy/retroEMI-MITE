@@ -8,8 +8,8 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import shims.java.net.minecraft.nbt.StringNbtReader;
 import shims.java.net.minecraft.util.JsonHelper;
-import net.minecraft.NBTTagCompound;
-import net.minecraft.ResourceLocation;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.ResourceLocation;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -30,12 +30,12 @@ public interface EmiStackSerializer<T extends EmiStack> extends EmiIngredientSer
 			String s = element.getAsString();
 			Matcher m = STACK_REGEX.matcher(s);
 			if (m.matches()) {
-				id = new ResourceLocation(m.group(2), m.group(3));
+				id = new ResourceLocation(m.group(2), m.group(3), false);
 				nbt = m.group(4);
 			}
 		} else if (element.isJsonObject()) {
 			JsonObject json = element.getAsJsonObject();
-			id = new ResourceLocation(JsonHelper.getString(json, "id"));
+			id = new ResourceLocation(JsonHelper.getString(json, "id"), false);
 			nbt = JsonHelper.getString(json, "nbt", null);
 			amount = JsonHelper.getLong(json, "amount", 1);
 			chance = JsonHelper.getFloat(json, "chance", 1);

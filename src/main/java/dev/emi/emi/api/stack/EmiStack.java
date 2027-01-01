@@ -9,7 +9,11 @@ import shims.java.com.unascribed.retroemi.ItemStacks;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
 import shims.java.net.minecraft.item.DyeItem;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.*;
+import net.minecraft.block.Block;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;

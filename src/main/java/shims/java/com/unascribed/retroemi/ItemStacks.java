@@ -1,7 +1,7 @@
 package shims.java.com.unascribed.retroemi;
 
 
-import net.minecraft.ItemStack;
+import net.minecraft.item.ItemStack;
 
 public class ItemStacks {
 	

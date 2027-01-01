@@ -8,11 +8,11 @@ import shims.java.net.minecraft.client.gui.Element;
 import shims.java.net.minecraft.client.gui.ParentElement;
 import shims.java.net.minecraft.text.Text;
 import shims.java.org.lwjgl.glfw.GLFW;
-import net.minecraft.GuiScreen;
-import net.minecraft.Minecraft;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.Minecraft;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.input.Keyboard;
-import org.lwjgl.input.Mouse;
+import org.lwjglx.input.Keyboard;
+import org.lwjglx.input.Mouse;
 
 import java.util.List;
 

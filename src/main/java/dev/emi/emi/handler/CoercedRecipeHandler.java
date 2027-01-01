@@ -5,10 +5,14 @@ import dev.emi.emi.api.recipe.EmiCraftingRecipe;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.VanillaEmiRecipeCategories;
 import dev.emi.emi.api.recipe.handler.StandardRecipeHandler;
-import moddedmite.emi.api.EMIInventoryCrafting;
 import moddedmite.emi.api.EMISlot;
 import moddedmite.emi.api.EMISlotCrafting;
-import net.minecraft.*;
+import net.minecraft.inventory.Container;
+import net.minecraft.inventory.IInventory;
+import net.minecraft.inventory.InventoryCrafting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.inventory.Slot;
+import net.minecraft.inventory.SlotCrafting;
 
 import java.util.List;
 
@@ -43,7 +47,7 @@ public class CoercedRecipeHandler<T extends Container> implements StandardRecipe
 	@Override
 	public List<Slot> getCraftingSlots(Container handler) {
 		List<Slot> slots = Lists.newArrayList();
-		int width = inv instanceof InventoryCrafting ic ? ((EMIInventoryCrafting) ic).getInventoryWidth() : 3;
+		int width = inv instanceof InventoryCrafting ic ? ic.inventoryWidth : 3;
 		int height = inv.getSizeInventory() / width;
 		for (int i = 0; i < 9; i++) {
 			slots.add(null);
@@ -62,7 +66,7 @@ public class CoercedRecipeHandler<T extends Container> implements StandardRecipe
 	public boolean supportsRecipe(EmiRecipe recipe) {
 		if (recipe.getCategory() == VanillaEmiRecipeCategories.CRAFTING && recipe.supportsRecipeTree()) {
 			if (recipe instanceof EmiCraftingRecipe crafting) {
-				int width = inv instanceof InventoryCrafting ic ? ((EMIInventoryCrafting) ic).getInventoryWidth() : 3;
+				int width = inv instanceof InventoryCrafting ic ? ic.inventoryWidth : 3;
 				int height = inv.getSizeInventory() / width;
 				return crafting.canFit(width, height);
 			}

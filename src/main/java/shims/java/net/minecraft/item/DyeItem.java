@@ -2,8 +2,8 @@ package shims.java.net.minecraft.item;
 
 
 import shims.java.net.minecraft.util.DyeColor;
-import net.minecraft.Item;
-import net.minecraft.ItemStack;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 
 public record DyeItem(DyeColor color) {
 	

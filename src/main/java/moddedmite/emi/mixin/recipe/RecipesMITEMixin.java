@@ -1,6 +1,11 @@
 package moddedmite.emi.mixin.recipe;
 
-import net.minecraft.*;
+import net.minecraft.item.crafting.CraftingManager;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.RecipesMITE;
+import net.minecraft.item.crafting.ShapelessRecipes;
+import net.minecraft.mite.Skill;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -11,7 +16,7 @@ public class RecipesMITEMixin {
             method = "addCraftingRecipes",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/CraftingManager;addShapelessRecipe(Lnet/minecraft/ItemStack;Z[Ljava/lang/Object;)Lnet/minecraft/ShapelessRecipes;",
+                    target = "Lnet/minecraft/item/crafting/CraftingManager;addShapelessRecipe(Lnet/minecraft/item/ItemStack;Z[Ljava/lang/Object;)Lnet/minecraft/item/crafting/ShapelessRecipes;",
                     ordinal = 8
             )
     )
@@ -23,7 +28,7 @@ public class RecipesMITEMixin {
             method = "addCraftingRecipes",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/ShapelessRecipes;setSkillset(I)V",
+                    target = "Lnet/minecraft/item/crafting/ShapelessRecipes;setSkillset(I)V",
                     ordinal = 10
             )
     )
@@ -33,7 +38,7 @@ public class RecipesMITEMixin {
     @Inject(method = "addCraftingRecipes", at = @At("RETURN"))
     private static void removeRepeatedRecipe(CraftingManager crafting_manager, CallbackInfo ci) {
         for (int i = 2; i < 4; ++i) {
-            crafting_manager.addShapelessRecipe(new ItemStack(Item.cookie, i * 4), false, new ItemStack(Item.dough, i), new ItemStack(Item.chocolate, i)).setSkillset(Skill.FOOD_PREPARATION.id);
+            crafting_manager.addShapelessRecipe(new ItemStack(Item.cookie, i * 4), false, new Object[]{new ItemStack(Item.dough, i), new ItemStack(Item.chocolate, i)}).setSkillset(Skill.FOOD_PREPARATION.id);
         }
     }
 }

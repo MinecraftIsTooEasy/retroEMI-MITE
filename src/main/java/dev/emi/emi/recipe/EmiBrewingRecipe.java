@@ -8,7 +8,7 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
-import net.minecraft.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -16,10 +16,15 @@ import java.util.List;
 public class EmiBrewingRecipe implements EmiRecipe {
 	private static final ResourceLocation BACKGROUND = new ResourceLocation("minecraft", "textures/gui/container/brewing_stand.png");
 	private final EmiIngredient input, ingredient;
-	private final EmiStack output, input3, output3;
+	private final EmiIngredient input3;
+	private final EmiStack output, output3;
 	private final ResourceLocation id;
 	
 	public EmiBrewingRecipe(EmiStack input, EmiIngredient ingredient, EmiStack output, ResourceLocation id) {
+		this((EmiIngredient) input, ingredient, output, id);
+	}
+
+	public EmiBrewingRecipe(EmiIngredient input, EmiIngredient ingredient, EmiStack output, ResourceLocation id) {
 		this.input = input;
 		this.ingredient = ingredient;
 		this.output = output;

@@ -1,9 +1,11 @@
 package dev.emi.emi;
 
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.RecipeType;
+import moddedmite.emi.platform.fish.FishRecipes;
 import com.google.common.collect.Sets;
 import dev.emi.emi.api.EmiInitRegistry;
 import dev.emi.emi.stack.serializer.ListEmiIngredientSerializer;
-import moddedmite.emi.MITEPlugin;
 import dev.emi.emi.api.widget.GeneratedSlotWidget;
 import dev.emi.emi.config.EffectLocation;
 import dev.emi.emi.config.EmiConfig;
@@ -27,14 +29,41 @@ import dev.emi.emi.api.recipe.*;
 import dev.emi.emi.api.render.EmiRenderable;
 import dev.emi.emi.api.render.EmiTexture;
 import dev.emi.emi.api.stack.*;
-import moddedmite.emi.api.EMIGuiContainerCreative;
-import moddedmite.emi.api.EMIShapelessRecipes;
 import moddedmite.emi.recipe.special.EmiAnvilDisenchantRecipe;
 import shims.java.com.unascribed.retroemi.PredicateAsSet;
 import shims.java.com.unascribed.retroemi.RetroEMI;
 import shims.java.net.minecraft.tag.TagKey;
 import shims.java.net.minecraft.util.SyntheticIdentifier;
-import net.minecraft.*;
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockAnvil;
+import net.minecraft.inventory.ContainerFurnace;
+import net.minecraft.inventory.ContainerPlayer;
+import net.minecraft.inventory.ContainerWorkbench;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.client.gui.inventory.GuiContainerCreative;
+import net.minecraft.item.crafting.IRecipe;
+import net.minecraft.client.renderer.InventoryEffectRenderer;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemAnvilBlock;
+import net.minecraft.item.ItemAppleGold;
+import net.minecraft.item.ItemArmor;
+import net.minecraft.item.ItemBook;
+import net.minecraft.item.ItemCarrotOnAStick;
+import net.minecraft.item.ItemExpBottle;
+import net.minecraft.item.ItemFishingRod;
+import net.minecraft.item.ItemFlintAndSteel;
+import net.minecraft.item.ItemHoe;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.ItemTool;
+import net.minecraft.client.Minecraft;
+import net.minecraft.item.crafting.RecipeFireworks;
+import net.minecraft.item.crafting.RecipesArmorDyes;
+import net.minecraft.item.crafting.RecipesMapCloning;
+import net.minecraft.item.crafting.RecipesMapExtending;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.item.crafting.ShapedRecipes;
+import net.minecraft.item.crafting.ShapelessRecipes;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -44,30 +73,30 @@ import static dev.emi.emi.api.recipe.VanillaEmiRecipeCategories.*;
 
 @EmiEntrypoint
 public class VanillaPlugin implements EmiPlugin {
-	public static EmiRecipeCategory TAG = new EmiRecipeCategory(new ResourceLocation("emi:tag"),
+	public static EmiRecipeCategory TAG = new EmiRecipeCategory(new ResourceLocation("emi:tag", false),
 			EmiStack.of(Item.nameTag), simplifiedRenderer(240, 208), EmiRecipeSorting.none());
 
-	public static EmiRecipeCategory INGREDIENT = new EmiRecipeCategory(new ResourceLocation("emi:ingredient"),
+	public static EmiRecipeCategory INGREDIENT = new EmiRecipeCategory(new ResourceLocation("emi:ingredient", false),
 			EmiStack.of(Item.compass), simplifiedRenderer(240, 208));
-	public static EmiRecipeCategory RESOLUTION = new EmiRecipeCategory(new ResourceLocation("emi:resolution"),
+	public static EmiRecipeCategory RESOLUTION = new EmiRecipeCategory(new ResourceLocation("emi:resolution", false),
 			EmiStack.of(Item.compass), simplifiedRenderer(240, 208));
 	
 	static {
-		CRAFTING = new EmiRecipeCategory(new ResourceLocation("minecraft:crafting"),
+		CRAFTING = new EmiRecipeCategory(new ResourceLocation("minecraft:crafting", false),
 				EmiStack.of(new ItemStack(Block.workbench, 1, 7)), simplifiedRenderer(240, 240), EmiRecipeSorting.compareOutputThenInput());
-		SMELTING = new EmiRecipeCategory(new ResourceLocation("minecraft:smelting"),
+		SMELTING = new EmiRecipeCategory(new ResourceLocation("minecraft:smelting", false),
 				EmiStack.of(Block.furnaceIdle), simplifiedRenderer(224, 240), EmiRecipeSorting.compareOutputThenInput());
-		ANVIL_REPAIRING = new EmiRecipeCategory(new ResourceLocation("emi:anvil_repairing"),
+		ANVIL_REPAIRING = new EmiRecipeCategory(new ResourceLocation("emi:anvil_repairing", false),
 				EmiStack.of(Block.anvil), simplifiedRenderer(240, 224), EmiRecipeSorting.none());
-		BREWING = new EmiRecipeCategory(new ResourceLocation("minecraft:brewing"),
+		BREWING = new EmiRecipeCategory(new ResourceLocation("minecraft:brewing", false),
 				EmiStack.of(Item.brewingStand), simplifiedRenderer(224, 224), EmiRecipeSorting.none());
-		WORLD_INTERACTION = new EmiRecipeCategory(new ResourceLocation("emi:world_interaction"),
+		WORLD_INTERACTION = new EmiRecipeCategory(new ResourceLocation("emi:world_interaction", false),
 				EmiStack.of(Item.itemsList[Block.grass.blockID]), simplifiedRenderer(208, 224), EmiRecipeSorting.none());
 		EmiRenderable flame = (matrices, x, y, delta) -> {
 			EmiTexture.FULL_FLAME.render(matrices, x + 1, y + 1, delta);
 		};
-		FUEL = new EmiRecipeCategory(new ResourceLocation("emi:fuel"), flame, flame, EmiRecipeSorting.compareInputThenOutput());
-		INFO = new EmiRecipeCategory(new ResourceLocation("emi:info"),
+		FUEL = new EmiRecipeCategory(new ResourceLocation("emi:fuel", false), flame, flame, EmiRecipeSorting.compareInputThenOutput());
+		INFO = new EmiRecipeCategory(new ResourceLocation("emi:info", false),
 				EmiStack.of(Item.writableBook), simplifiedRenderer(208, 224), EmiRecipeSorting.none());
 	}
 
@@ -121,10 +150,10 @@ public class VanillaPlugin implements EmiPlugin {
 		registry.addRecipeHandler(ContainerFurnace.class, new CookingRecipeHandler<>(SMELTING));
 
 		registry.addExclusionArea(GuiContainerCreative.class, (screen, consumer) -> {
-			int left = ((EMIGuiContainerCreative) screen).getGuiLeft();
-			int top = ((EMIGuiContainerCreative) screen).getGuiTop();
-			int width = ((EMIGuiContainerCreative) screen).getxSize();
-			int bottom = top + ((EMIGuiContainerCreative) screen).getySize();
+			int left = screen.guiLeft;
+			int top = screen.guiTop;
+			int width = screen.xSize;
+			int bottom = top + screen.ySize;
 			consumer.accept(new Bounds(left, top - 28, width, 28));
 			consumer.accept(new Bounds(left, bottom, width, 28));
 		});
@@ -142,14 +171,14 @@ public class VanillaPlugin implements EmiPlugin {
 					if (size > 5) {
 						k = 132 / (size - 1);
 					}
-					int right = ((EMIGuiContainerCreative) inv).getGuiLeft() + ((EMIGuiContainerCreative) inv).getxSize() + 2;
+					int right = inv.guiLeft + inv.xSize + 2;
 					int rightWidth = inv.width - right;
 					if (rightWidth >= 32) {
-						int top = ((EMIGuiContainerCreative) inv).getGuiTop();
+						int top = inv.guiTop;
 						int height = (size - 1) * k + 32;
 						int left, width;
 						if (EmiConfig.effectLocation == EffectLocation.TOP) {
-							top = ((EMIGuiContainerCreative) inv).getGuiTop() - 34;
+							top = inv.guiTop - 34;
 							if (screen instanceof GuiContainerCreative) {
 								top -= 28;
 								if (EmiAgnos.isForge() || EmiAgnos.isModLoaded("rusted_iron_core")) {
@@ -160,15 +189,15 @@ public class VanillaPlugin implements EmiPlugin {
 							if (size == 1) {
 								xOff = 122;
 							} else if (size > 5) {
-								xOff = (((EMIGuiContainerCreative) inv).getxSize() - 32) / (size - 1);
+								xOff = (inv.xSize - 32) / (size - 1);
 							}
 							width = Math.max(122, (size - 1) * xOff + 32);
-							left = ((EMIGuiContainerCreative) inv).getGuiLeft() + (((EMIGuiContainerCreative) inv).getxSize() - width) / 2;
+							left = inv.guiLeft + (inv.xSize - width) / 2;
 							height = 32;
 						} else {
 							left = switch (EmiConfig.effectLocation) {
-								case LEFT_COMPRESSED -> ((EMIGuiContainerCreative) inv).getGuiLeft() - 2 - 32;
-								case LEFT -> ((EMIGuiContainerCreative) inv).getGuiLeft() - 2 - 120;
+								case LEFT_COMPRESSED -> inv.guiLeft - 2 - 32;
+								case LEFT -> inv.guiLeft - 2 - 120;
 								default -> right;
 							};
 							width = switch (EmiConfig.effectLocation) {
@@ -204,15 +233,23 @@ public class VanillaPlugin implements EmiPlugin {
 			return false;
 		};
 
-		// This is hardcoded in CraftingManager in 1.6
-		for (Item i : EmiRepairItemRecipe.TOOLS) {
-			if (!hiddenItems.contains(i)) {
-				addRecipeSafe(registry, () -> new EmiRepairItemRecipe(i, synthetic("crafting/repairing", EmiUtil.subId(i))));
+		for (var holder : registry.getFishRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
+			if (holder.value() == CraftingRecipe.REPAIR) {
+				for (Item item : EmiRepairItemRecipe.TOOLS) {
+					if (!hiddenItems.contains(item)) {
+						addRecipeSafe(registry, () -> new EmiRepairItemRecipe(item, synthetic("crafting/repairing", EmiUtil.subId(item))));
+					}
+				}
+				continue;
 			}
-		}
-
-		for (IRecipe recipe : (List<IRecipe>) registry.getRecipeManager().getRecipeList()) {
-			if (recipe instanceof RecipesMapExtending map) {
+			IRecipe recipe = holder.value().nativeRecipe();
+			ResourceLocation key = FishRecipes.id(holder.id());
+			if (holder.id().toString().equals("minecraft:native/book_cloning")) {
+				addRecipeSafe(registry, () -> new EmiCraftingRecipe(List.of(
+						EmiStack.of(Item.writtenBook).setRemainder(EmiStack.of(Item.writtenBook)),
+						EmiStack.of(Item.writableBook)), EmiStack.of(Item.writtenBook), key, null,
+						recipe.getUnmodifiedDifficulty()), recipe);
+			} else if (recipe instanceof RecipesMapExtending map) {
 				EmiStack paper = EmiStack.of(Item.paper);
 				addRecipeSafe(registry, () -> new EmiCraftingRecipe(List.of(
 						paper, paper, paper, paper,
@@ -220,11 +257,11 @@ public class VanillaPlugin implements EmiPlugin {
 						paper, paper, paper, paper
 				),
 						EmiStack.of(Item.map),
-						new ResourceLocation("minecraft", "map_extending"), false, null, recipe.getUnmodifiedDifficulty()), recipe);
+						key, false, null, recipe.getUnmodifiedDifficulty()), recipe);
 			} else if (recipe instanceof ShapedRecipes shaped) {
-				addRecipeSafe(registry, () -> new EmiShapedRecipe(shaped, (int) shaped.getUnmodifiedDifficulty()), recipe);
+				addRecipeSafe(registry, () -> new EmiShapedRecipe(shaped, shaped.getUnmodifiedDifficulty(), key), recipe);
 			} else if (recipe instanceof ShapelessRecipes shapeless) {
-				addRecipeSafe(registry, () -> new EmiShapelessRecipe((EMIShapelessRecipes) shapeless, shapeless, shapeless.getUnmodifiedDifficulty()), recipe);
+				addRecipeSafe(registry, () -> new EmiShapelessRecipe(shapeless, shapeless.getUnmodifiedDifficulty(), key), recipe);
 			} else if (recipe instanceof RecipesArmorDyes dye) {
 				for (Item i : EmiArmorDyeRecipe.DYEABLE_ITEMS) {
 					if (!hiddenItems.contains(i)) {
@@ -233,25 +270,21 @@ public class VanillaPlugin implements EmiPlugin {
 				}
 			} else if (recipe instanceof RecipeFireworks fwork) {
 				// All firework recipes are one recipe in 1.6
-				addRecipeSafe(registry, () -> new EmiFireworkStarRecipe(new ResourceLocation("minecraft", "firework_star")), recipe);
-				addRecipeSafe(registry, () -> new EmiFireworkStarFadeRecipe(new ResourceLocation("minecraft", "firework_star_fade")), recipe);
-				addRecipeSafe(registry, () -> new EmiFireworkRocketRecipe(new ResourceLocation("minecraft", "firework_rocket")), recipe);
+				addRecipeSafe(registry, () -> new EmiFireworkStarRecipe(new ResourceLocation("minecraft", "firework_star", false)), recipe);
+				addRecipeSafe(registry, () -> new EmiFireworkStarFadeRecipe(new ResourceLocation("minecraft", "firework_star_fade", false)), recipe);
+				addRecipeSafe(registry, () -> new EmiFireworkRocketRecipe(new ResourceLocation("minecraft", "firework_rocket", false)), recipe);
 			} else if (recipe instanceof RecipesMapCloning map) {
-				addRecipeSafe(registry, () -> new EmiMapCloningRecipe(new ResourceLocation("minecraft", "map_cloning")), recipe);
+				addRecipeSafe(registry, () -> new EmiMapCloningRecipe(key), recipe);
 			} else {
-				MITEPlugin.addCustomIRecipes(recipe, registry);
-				// No way to introspect arbitrary recipes in 1.6. :(
+				try {
+					FishRecipes.addCrafting(registry, holder);
+				} catch (RuntimeException ex) {
+					EmiReloadLog.warn("Failed to load crafting recipe " + key, ex);
+				}
 			}
 		}
 
-		for (var recipe : ((Map<Integer, ItemStack>) FurnaceRecipes.smelting().getSmeltingList()).entrySet()) {
-			int id = recipe.getKey();
-			ItemStack in = new ItemStack(Item.itemsList[id]);
-			ItemStack out = recipe.getValue();
-			TileEntityFurnace furnace = new TileEntityFurnace();
-			int fuel = furnace.getFuelHeatLevel();
-			addRecipeSafe(registry, () -> new EmiCookingRecipe(new ResourceLocation("minecraft", "furnace/" + id), in, out, SMELTING, fuel, out.getExperienceReward()));
-		}
+		FishRecipes.addSmelting(registry);
 
 		for (Item i : Item.itemsList) {
 			if (i == null) continue;
@@ -262,17 +295,17 @@ public class VanillaPlugin implements EmiPlugin {
 				if (i instanceof ItemArmor ai && ai.getArmorMaterial() != null && ai.getArmorMaterial().getMaterialMobility() != 0) {
 					var material = Item.itemsList[ai.getArmorMaterial().getMaterialMobility()];
 					addRecipeSafe(registry, () -> new EmiAnvilRecipe(EmiStack.of(i), EmiStack.of(material),
-							new ResourceLocation("minecraft", "anvil/armor/" + SyntheticIdentifier.describe(i) + "/" + SyntheticIdentifier.describe(material))));
+							new ResourceLocation("minecraft", "anvil/armor/" + SyntheticIdentifier.describe(i) + "/" + SyntheticIdentifier.describe(material), false)));
 				} else if (i instanceof ItemTool ti && ti.getToolMaterial().getMaterialMobility() != 0) {
 					var material = Item.itemsList[ti.getToolMaterial().getMaterialMobility()];
 					addRecipeSafe(registry, () -> new EmiAnvilRecipe(EmiStack.of(i), EmiStack.of(material),
-							new ResourceLocation("minecraft", "anvil/tool/" + SyntheticIdentifier.describe(i) + "/" + SyntheticIdentifier.describe(material))));
+							new ResourceLocation("minecraft", "anvil/tool/" + SyntheticIdentifier.describe(i) + "/" + SyntheticIdentifier.describe(material), false)));
 				}
 			}
 			if (i.isDamageable() && !(i instanceof ItemAnvilBlock)) {
-				addRecipeSafe(registry, () -> new EmiAnvilRepairToolRecipe(i, new ResourceLocation("minecraft", "anvil/repair/tool/" + SyntheticIdentifier.describe(i))));
+				addRecipeSafe(registry, () -> new EmiAnvilRepairToolRecipe(i, new ResourceLocation("minecraft", "anvil/repair/tool/" + SyntheticIdentifier.describe(i), false)));
 				if (!(i instanceof ItemFishingRod) && !(i instanceof ItemCarrotOnAStick) && !(i instanceof ItemFlintAndSteel))
-					addRecipeSafe(registry, () -> new EmiAnvilRepairItemRecipe(i, new ResourceLocation("minecraft", "anvil/repair/nugget/" + SyntheticIdentifier.describe(i))));
+					addRecipeSafe(registry, () -> new EmiAnvilRepairItemRecipe(i, new ResourceLocation("minecraft", "anvil/repair/nugget/" + SyntheticIdentifier.describe(i), false)));
 			}
 			var is = new ItemStack(i);
 			if (is.isEnchantable() && !(is.getItem() instanceof ItemAppleGold) && !(is.getItem() instanceof ItemBook) && !(is.getItem() instanceof ItemExpBottle) && !(is.getItem() instanceof ItemCarrotOnAStick)) {
@@ -284,12 +317,12 @@ public class VanillaPlugin implements EmiPlugin {
 							int finalMin = min;
 							if (max == min)
 								addRecipeSafe(registry, () -> new EmiAnvilEnchantRecipe(i, e, finalMin,
-										new ResourceLocation("minecraft", "anvil/enchant/" + SyntheticIdentifier.describe(i) + "/" + e.effectId + "/" + SyntheticIdentifier.describe(finalMin))));
+										new ResourceLocation("minecraft", "anvil/enchant/" + SyntheticIdentifier.describe(i) + "/" + e.effectId + "/" + SyntheticIdentifier.describe(finalMin), false)));
 							min++;
 						}
 					}
 				}
-				VanillaPlugin.addRecipeSafe(registry, () -> new EmiAnvilDisenchantRecipe(i, new ResourceLocation("minecraft", "anvil/disenchant/" + SyntheticIdentifier.describe(i))));
+				VanillaPlugin.addRecipeSafe(registry, () -> new EmiAnvilDisenchantRecipe(i, new ResourceLocation("minecraft", "anvil/disenchant/" + SyntheticIdentifier.describe(i), false)));
 			}
 		}
 
@@ -297,7 +330,7 @@ public class VanillaPlugin implements EmiPlugin {
 
 		for (Item item : Item.itemsList) {
 			if (item instanceof ItemHoe itemHoe)
-				addRecipeSafe(registry, () -> basicWorld(EmiStack.of(Block.dirt), EmiStack.of(itemHoe), EmiStack.of(Block.tilledField), new ResourceLocation("minecraft", item + "/tilling")));
+				addRecipeSafe(registry, () -> basicWorld(EmiStack.of(Block.dirt), EmiStack.of(itemHoe), EmiStack.of(Block.tilledField), new ResourceLocation("minecraft", item + "/tilling", false)));
 		}
 
 		for (Item item : EmiArmorDyeRecipe.DYEABLE_ITEMS) {
@@ -441,7 +474,7 @@ public class VanillaPlugin implements EmiPlugin {
 	}
 	
 	private static ResourceLocation synthetic(String type, String name) {
-		return new ResourceLocation("emi", "/" + type + "/" + name);
+		return new ResourceLocation("emi", "/" + type + "/" + name, false);
 	}
 	
 	private static void addRecipeSafe(EmiRegistry registry, Supplier<EmiRecipe> supplier) {

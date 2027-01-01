@@ -1,9 +1,9 @@
 package shims.java.net.minecraft.tag;
 
 import dev.emi.emi.Prototype;
-import net.minecraft.Item;
-import net.minecraft.ItemStack;
-import net.minecraft.ResourceLocation;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +27,7 @@ public class WildcardItemTag implements TagKey<Prototype> {
 
 	@Override
 	public ResourceLocation id() {
-		return new ResourceLocation("wildcard", item.getItemDisplayName(new ItemStack(item))+"/"+item.itemID);
+		return new ResourceLocation("wildcard", item.getItemDisplayName(new ItemStack(item))+"/"+item.itemID, false);
 	}
 
 	@Override

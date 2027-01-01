@@ -1,7 +1,7 @@
 package shims.java.net.minecraft.client.gui.tooltip;
 
 import shims.java.net.minecraft.client.util.math.Vec2i;
-import net.minecraft.GuiScreen;
+import net.minecraft.client.gui.GuiScreen;
 
 public class HoveredTooltipPositioner implements TooltipPositioner {
 	public static final TooltipPositioner INSTANCE = new HoveredTooltipPositioner();

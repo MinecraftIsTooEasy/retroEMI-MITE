@@ -5,12 +5,11 @@ import com.google.common.collect.Maps;
 import dev.emi.emi.api.EmiStackProvider;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.stack.EmiStackInteraction;
-import moddedmite.emi.api.EMIGuiContainerCreative;
 import shims.java.com.unascribed.retroemi.ItemStacks;
-import net.minecraft.GuiContainer;
-import net.minecraft.GuiScreen;
-import net.minecraft.ItemStack;
-import net.minecraft.Slot;
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.item.ItemStack;
+import net.minecraft.inventory.Slot;
 
 import java.util.List;
 import java.util.Map;
@@ -41,7 +40,7 @@ public class EmiStackProviders {
 			}
 		}
 		if (notClick && screen instanceof GuiContainer handled) {
-			Slot s = ((EMIGuiContainerCreative) handled).getTheSlot();
+			Slot s = handled.theSlot;
 			if (s != null) {
 				ItemStack stack = s.getStack();
 				if (!ItemStacks.isEmpty(stack)) {

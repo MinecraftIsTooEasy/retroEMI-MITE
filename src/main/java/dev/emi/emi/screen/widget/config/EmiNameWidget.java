@@ -10,8 +10,8 @@ import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
-import net.minecraft.FontRenderer;
-import net.minecraft.Minecraft;
+import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.Minecraft;
 
 import java.util.List;
 import java.util.Random;

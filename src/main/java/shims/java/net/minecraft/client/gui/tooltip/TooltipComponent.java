@@ -2,7 +2,7 @@ package shims.java.net.minecraft.client.gui.tooltip;
 
 import shims.java.net.minecraft.text.OrderedText;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.FontRenderer;
+import net.minecraft.client.gui.FontRenderer;
 
 public interface TooltipComponent {
 	static TooltipComponent of(Text text) {

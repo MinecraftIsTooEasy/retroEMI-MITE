@@ -2,7 +2,11 @@ package dev.emi.emi.registry;
 
 import dev.emi.emi.network.CommandS2CPacket;
 import dev.emi.emi.network.EmiNetwork;
-import net.minecraft.*;
+import net.minecraft.command.CommandBase;
+import net.minecraft.command.ICommandSender;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.entity.player.ServerPlayer;
+import net.minecraft.command.WrongUsageException;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -33,7 +37,7 @@ public class EmiCommands extends CommandBase {
 					if (userInputStrings[2].isEmpty()) {
 						throw new WrongUsageException("commands.emi.id", new Object[0]);
 					} else {
-						ResourceLocation id = new ResourceLocation(userInputStrings[2]);
+						ResourceLocation id = new ResourceLocation(userInputStrings[2], false);
 						send(player, VIEW_RECIPE, id);
 					}
 				} else if (userInputStrings[1].equals("tree")) {
@@ -44,14 +48,14 @@ public class EmiCommands extends CommandBase {
 					if (userInputStrings[2].isEmpty()) {
 						throw new WrongUsageException("commands.emi.id", new Object[0]);
 					} else {
-						ResourceLocation id = new ResourceLocation(userInputStrings[2]);
+						ResourceLocation id = new ResourceLocation(userInputStrings[2], false);
 						send(player, TREE_GOAL, id);
 					}
 				} else if (userInputStrings[1].equals("resolution")) {
 					if (userInputStrings[2].isEmpty()) {
 						throw new WrongUsageException("commands.emi.id", new Object[0]);
 					} else {
-						ResourceLocation id = new ResourceLocation(userInputStrings[2]);
+						ResourceLocation id = new ResourceLocation(userInputStrings[2], false);
 						send(player, TREE_RESOLUTION, id);
 					}
 				}

@@ -2,8 +2,8 @@ package dev.emi.emi.input;
 
 import shims.java.net.minecraft.client.util.InputUtil;
 import shims.java.org.lwjgl.glfw.GLFW;
-import net.minecraft.EnumOS;
-import net.minecraft.Util;
+import net.minecraft.util.EnumOS;
+import net.minecraft.util.Util;
 
 public class EmiInput {
 	public static final int CONTROL_MASK = 1;

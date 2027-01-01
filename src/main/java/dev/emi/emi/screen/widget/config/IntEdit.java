@@ -5,7 +5,7 @@ import dev.emi.emi.input.EmiInput;
 import dev.emi.emi.screen.widget.SizedButtonWidget;
 import shims.java.net.minecraft.client.gui.widget.ButtonWidget;
 import shims.java.net.minecraft.client.gui.widget.TextFieldWidget;
-import net.minecraft.Minecraft;
+import net.minecraft.client.Minecraft;
 
 import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;

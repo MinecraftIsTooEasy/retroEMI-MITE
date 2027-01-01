@@ -1,7 +1,7 @@
 package dev.emi.emi.api;
 
 import dev.emi.emi.api.stack.EmiStackInteraction;
-import net.minecraft.GuiScreen;
+import net.minecraft.client.gui.GuiScreen;
 
 public interface EmiStackProvider<T extends GuiScreen> {
 	

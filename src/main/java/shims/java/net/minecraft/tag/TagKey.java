@@ -1,6 +1,6 @@
 package shims.java.net.minecraft.tag;
 
-import net.minecraft.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 
 import java.util.List;
 

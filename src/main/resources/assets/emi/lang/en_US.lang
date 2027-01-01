@@ -650,3 +650,5 @@ emi.saturation.items=Saturation：%s
 emi.phytonutrients.items=Phytonutrients：%s
 emi.protein.items=Protein：%s
 emi.sugar.items=Sugar：%s
+
+emi.cooking.heat=Minimum heat: %s

@@ -1,7 +1,11 @@
 package dev.emi.emi.runtime;
 
 import dev.emi.emi.api.stack.EmiIngredient;
-import net.minecraft.*;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderHelper;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.client.renderer.Tessellator;
 import shims.java.com.mojang.blaze3d.systems.RenderSystem;
 import shims.java.net.minecraft.client.gui.DrawContext;
 import shims.java.net.minecraft.client.util.math.MatrixStack;

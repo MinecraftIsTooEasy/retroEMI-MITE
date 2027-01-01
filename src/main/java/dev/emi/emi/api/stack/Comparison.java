@@ -1,7 +1,7 @@
 package dev.emi.emi.api.stack;
 
-import net.minecraft.ItemStack;
-import net.minecraft.NBTTagCompound;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 
 public class Comparison {
 	public static final Comparison DEFAULT_COMPARISON = Comparison.of((a, b) -> getEffectiveMeta(a.getItemStack()) == getEffectiveMeta(b.getItemStack()));

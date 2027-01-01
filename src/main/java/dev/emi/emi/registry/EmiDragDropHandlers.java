@@ -5,7 +5,7 @@ import com.google.common.collect.Maps;
 import dev.emi.emi.api.EmiDragDropHandler;
 import dev.emi.emi.api.stack.EmiIngredient;
 import shims.java.net.minecraft.client.gui.DrawContext;
-import net.minecraft.GuiScreen;
+import net.minecraft.client.gui.GuiScreen;
 
 import java.util.List;
 import java.util.Map;

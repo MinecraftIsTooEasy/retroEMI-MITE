@@ -2,7 +2,7 @@ package dev.emi.emi.data;
 
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
-import net.minecraft.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 
 import java.util.Map;
 import java.util.Set;

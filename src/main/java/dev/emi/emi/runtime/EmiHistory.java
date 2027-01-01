@@ -2,9 +2,9 @@ package dev.emi.emi.runtime;
 
 import com.google.common.collect.Lists;
 import dev.emi.emi.api.EmiApi;
-import net.minecraft.GuiContainer;
-import net.minecraft.GuiScreen;
-import net.minecraft.Minecraft;
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.Minecraft;
 
 import java.util.List;
 import java.util.function.Predicate;

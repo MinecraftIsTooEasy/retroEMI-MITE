@@ -10,10 +10,10 @@ import shims.java.net.minecraft.client.gui.Element;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
 import shims.java.net.minecraft.client.gui.widget.ClickableWidget;
 import shims.java.net.minecraft.client.gui.widget.TextFieldWidget;
-import net.minecraft.MathHelper;
-import net.minecraft.Minecraft;
-import net.minecraft.ResourceLocation;
-import net.minecraft.Tessellator;
+import net.minecraft.util.MathHelper;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.client.renderer.Tessellator;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;

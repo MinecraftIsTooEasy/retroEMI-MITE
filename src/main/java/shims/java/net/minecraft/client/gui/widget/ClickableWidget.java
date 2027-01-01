@@ -15,10 +15,10 @@ import shims.java.net.minecraft.client.util.math.MatrixStack;
 import shims.java.net.minecraft.text.Text;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.Gui;
-import net.minecraft.GuiScreen;
-import net.minecraft.Minecraft;
-import net.minecraft.ResourceLocation;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.opengl.GL11;
 
@@ -41,7 +41,6 @@ public abstract class ClickableWidget extends Gui implements Drawable, Element {
 	}
 
 	public static final ResourceLocation WIDGETS_TEXTURE = new ResourceLocation("textures/gui/widgets.png");
-	public static final ResourceLocation ACCESSIBILITY_TEXTURE = new ResourceLocation("textures/gui/accessibility.png");
 	protected int width;
 	protected int height;
 	public int x;

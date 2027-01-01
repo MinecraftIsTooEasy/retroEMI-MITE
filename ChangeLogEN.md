@@ -3,6 +3,13 @@
 ---
 
 
+## v1.2.0
+* Added support for FishLoader 4.2.3 and its new crafting, smelting, and brewing recipes, including recipe reloads.
+* Fixed crashes when opening the inventory and configuration screens.
+
+---
+
+
 ## v1.1.27
 * Fixed recipe filling issues.
 * Fixed favorites persistence.

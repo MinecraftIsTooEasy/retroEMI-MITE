@@ -3,7 +3,7 @@ package dev.emi.emi.api.widget;
 import dev.emi.emi.runtime.EmiDrawContext;
 import shims.java.net.minecraft.client.gui.DrawContext;
 import shims.java.net.minecraft.text.OrderedText;
-import net.minecraft.Minecraft;
+import net.minecraft.client.Minecraft;
 
 public class TextWidget extends Widget {
 	private static final Minecraft CLIENT = Minecraft.getMinecraft();

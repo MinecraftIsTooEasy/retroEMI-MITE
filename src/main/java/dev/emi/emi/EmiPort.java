@@ -11,7 +11,12 @@ import shims.java.net.minecraft.text.OrderedText;
 import shims.java.net.minecraft.text.Style;
 import shims.java.net.minecraft.text.Text;
 import shims.java.net.minecraft.util.Formatting;
-import net.minecraft.*;
+import net.minecraft.item.crafting.IRecipe;
+import net.minecraft.item.ItemStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.ReloadableResourceManager;
+import net.minecraft.client.resources.Resource;
+import net.minecraft.client.gui.ScaledResolution;
 
 import java.io.InputStream;
 

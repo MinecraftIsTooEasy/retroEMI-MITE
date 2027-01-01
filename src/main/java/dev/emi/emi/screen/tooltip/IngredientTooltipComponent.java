@@ -2,8 +2,8 @@ package dev.emi.emi.screen.tooltip;
 
 import dev.emi.emi.runtime.EmiDrawContext;
 import dev.emi.emi.api.stack.EmiIngredient;
-import net.minecraft.FontRenderer;
-import net.minecraft.ResourceLocation;
+import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.util.ResourceLocation;
 
 import java.util.List;
 

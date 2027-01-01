@@ -1,19 +1,15 @@
 package shims.java.net.minecraft.client.gui.widget;
 
 import dev.emi.emi.runtime.EmiDrawContext;
-import net.minecraft.MathHelper;
-import net.minecraft.ResourceLocation;
-import org.lwjgl.opengl.GL11;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.ResourceLocation;
 import shims.java.com.mojang.blaze3d.systems.RenderSystem;
 import shims.java.net.minecraft.client.gui.DrawContext;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
-import shims.java.net.minecraft.client.util.math.MatrixStack;
 import shims.java.net.minecraft.text.MutableText;
 import shims.java.net.minecraft.text.Text;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.GuiButton;
-import net.minecraft.Minecraft;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -40,7 +36,6 @@ public class ButtonWidget extends ClickableWidget {
 
 	public void renderWidget(DrawContext raw, int mouseX, int mouseY, float delta) {
 		EmiDrawContext context = EmiDrawContext.wrap(raw);
-		context.pop();
 		context.setColor(1.0F, 1.0F, 1.0F, this.alpha);
 		RenderSystem.enableBlend();
 		RenderSystem.enableDepthTest();
@@ -50,7 +45,6 @@ public class ButtonWidget extends ClickableWidget {
 		if (!this.active) i = 0xA0A0A0;
 		else if (this.isHovered()) i = 0xFFFFFA0;
 		context.drawCenteredTextWithShadow(this.getMessage(),this.getX() + this.width / 2, this.getY() + (this.height - 8) / 2, i | MathHelper.ceiling_double_int(this.alpha * 255.0F) << 24);
-		context.push();
 		context.setColor(1.0F, 1.0F, 1.0F, 1.0F);
 	}
 

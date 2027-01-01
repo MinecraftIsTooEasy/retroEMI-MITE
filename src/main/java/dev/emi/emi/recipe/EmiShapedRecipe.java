@@ -1,24 +1,19 @@
 package dev.emi.emi.recipe;
 
+import net.minecraft.util.ResourceLocation;
 import com.google.common.collect.Lists;
 import dev.emi.emi.EmiPort;
 import dev.emi.emi.EmiUtil;
 import dev.emi.emi.api.recipe.EmiCraftingRecipe;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
-import dev.emi.emi.api.widget.WidgetHolder;
-import dev.emi.emi.config.EmiConfig;
-import moddedmite.emi.api.EMIInventoryCrafting;
-import moddedmite.emi.api.EMIShapedRecipes;
 import shims.java.com.unascribed.retroemi.RetroEMI;
-import shims.java.net.minecraft.text.MutableText;
 import shims.java.net.minecraft.util.SyntheticIdentifier;
-import net.minecraft.IRecipe;
-import net.minecraft.InventoryCrafting;
-import net.minecraft.Material;
-import net.minecraft.ShapedRecipes;
+import net.minecraft.item.crafting.IRecipe;
+import net.minecraft.inventory.InventoryCrafting;
+import net.minecraft.block.material.Material;
+import net.minecraft.item.crafting.ShapedRecipes;
 
-import java.text.DecimalFormat;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -28,9 +23,17 @@ public class EmiShapedRecipe extends EmiCraftingRecipe {
 	private final ShapedRecipes shaped_recipe;
 
 	public EmiShapedRecipe(ShapedRecipes recipe, int craftingDifficulty) {
-		super(padIngredients((EMIShapedRecipes) recipe), EmiStack.of(EmiPort.getOutput(recipe)), new SyntheticIdentifier(recipe), false, ((EMIShapedRecipes) recipe).getSecondaryOutput(null), craftingDifficulty);
+		this(recipe, craftingDifficulty, new SyntheticIdentifier(recipe));
+	}
+
+	public EmiShapedRecipe(ShapedRecipes recipe, float craftingDifficulty, ResourceLocation id) {
+		super(padIngredients(recipe), EmiStack.of(EmiPort.getOutput(recipe)), id, false, null, craftingDifficulty);
         setRemainders(input, recipe);
 		this.shaped_recipe = recipe;
+	}
+
+	public ResourceLocation legacyId() {
+		return new SyntheticIdentifier(shaped_recipe);
 	}
 
 	@Override
@@ -59,13 +62,13 @@ public class EmiShapedRecipe extends EmiCraftingRecipe {
 					stack.setRemainder(EmiStack.of(stack.getItemStack().getItem().getContainerItem()));
 				}
 			}
-			Arrays.fill(((EMIInventoryCrafting) inv).getStackList(), null);
+			Arrays.fill(inv.stackList, null);
 		}
 	}
 	
-	public static List<EmiIngredient> padIngredients(EMIShapedRecipes recipe) {
-		return padIngredients(recipe.getRecipeWidth(), recipe.getRecipeHeight(),
-				Arrays.stream(recipe.getRecipeItems()).map(RetroEMI::wildcardIngredient).collect(Collectors.toList()));
+	public static List<EmiIngredient> padIngredients(ShapedRecipes recipe) {
+		return padIngredients(recipe.recipeWidth, recipe.recipeHeight,
+				Arrays.stream(recipe.recipeItems).map(RetroEMI::wildcardIngredient).collect(Collectors.toList()));
 	}
 
 

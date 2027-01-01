@@ -3,8 +3,8 @@ package dev.emi.emi.api.recipe;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
-import net.minecraft.Material;
-import net.minecraft.ResourceLocation;
+import net.minecraft.block.material.Material;
+import net.minecraft.util.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;

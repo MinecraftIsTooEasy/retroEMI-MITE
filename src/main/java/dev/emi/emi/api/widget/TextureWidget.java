@@ -3,7 +3,7 @@ package dev.emi.emi.api.widget;
 import dev.emi.emi.runtime.EmiDrawContext;
 import shims.java.net.minecraft.client.gui.DrawContext;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
-import net.minecraft.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 
 import java.util.Collections;
 import java.util.List;

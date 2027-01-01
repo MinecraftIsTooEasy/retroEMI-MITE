@@ -1,5 +1,6 @@
 package dev.emi.emi.registry;
 
+import net.minecraft.world.item.crafting.RecipeManager;
 import com.google.common.collect.Lists;
 import dev.emi.emi.data.EmiAlias;
 import dev.emi.emi.runtime.EmiReloadLog;
@@ -13,9 +14,9 @@ import dev.emi.emi.api.stack.Comparison;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.stack.serializer.EmiIngredientSerializer;
-import net.minecraft.Container;
-import net.minecraft.CraftingManager;
-import net.minecraft.GuiScreen;
+import net.minecraft.inventory.Container;
+import net.minecraft.item.crafting.CraftingManager;
+import net.minecraft.client.gui.GuiScreen;
 import shims.java.net.minecraft.text.Text;
 
 import java.util.List;
@@ -25,6 +26,12 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 public class EmiRegistryImpl implements EmiRegistry {
+	private final RecipeManager fishRecipes = RecipeManager.current();
+
+	@Override
+	public RecipeManager getFishRecipeManager() {
+		return fishRecipes;
+	}
 
 	@Override
 	public CraftingManager getRecipeManager() {

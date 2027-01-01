@@ -1,7 +1,7 @@
 package shims.java.net.minecraft.fluid;
 import dev.emi.emi.Prototype;
-import net.minecraft.Block;
-import net.minecraft.ItemStack;
+import net.minecraft.block.Block;
+import net.minecraft.item.ItemStack;
 
 public class Fluid {
 

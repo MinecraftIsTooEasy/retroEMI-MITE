@@ -5,9 +5,9 @@ import dev.emi.emi.runtime.EmiDrawContext;
 import shims.java.com.unascribed.retroemi.RetroEMI;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.FontRenderer;
-import net.minecraft.Minecraft;
-import net.minecraft.RenderItem;
+import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.RenderItem;
 
 public interface EmiTooltipComponent extends TooltipComponent {
 	
@@ -23,7 +23,7 @@ public interface EmiTooltipComponent extends TooltipComponent {
 		context.push();
 		context.matrices().translate(x, y, 0);
 		Minecraft client = Minecraft.getMinecraft();
-		drawTooltip(context, new TooltipRenderData(fontRenderer, RetroEMI.instance.itemRenderer, x, y));
+		drawTooltip(context, new TooltipRenderData(fontRenderer, RetroEMI.itemRenderer(), x, y));
 		context.pop();
 	}
 	

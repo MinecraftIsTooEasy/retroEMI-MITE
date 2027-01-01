@@ -1,7 +1,7 @@
 //package dev.emi.emi.screen;
 //import dev.emi.emi.api.widget.Bounds;
-//import net.minecraft.GuiScreen;
-//import net.minecraft.Minecraft;
+//import net.minecraft.client.gui.GuiScreen;
+//import net.minecraft.client.Minecraft;
 //
 //public class EmiScreenBase {
 //    private final GuiScreen screen;

@@ -10,7 +10,7 @@ import dev.emi.emi.api.stack.serializer.EmiIngredientSerializer;
 import shims.java.net.minecraft.tag.TagKey;
 import shims.java.net.minecraft.tag.WildcardItemTag;
 import shims.java.net.minecraft.util.JsonHelper;
-import net.minecraft.Item;
+import net.minecraft.item.Item;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

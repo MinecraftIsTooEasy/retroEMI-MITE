@@ -13,7 +13,7 @@ import dev.emi.emi.api.widget.Widget;
 import shims.java.net.minecraft.client.gui.DrawContext;
 import shims.java.net.minecraft.client.gui.widget.ButtonWidget;
 import shims.java.net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.Minecraft;
+import net.minecraft.client.Minecraft;
 
 import java.util.List;
 import java.util.function.Supplier;

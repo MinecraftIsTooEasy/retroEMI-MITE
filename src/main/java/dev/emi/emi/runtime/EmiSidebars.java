@@ -15,7 +15,7 @@ import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.serializer.EmiIngredientSerializer;
 import shims.java.net.minecraft.util.JsonHelper;
-import net.minecraft.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 
 import java.util.List;
 
@@ -107,7 +107,7 @@ public class EmiSidebars {
 				if (JsonHelper.isString(el)) {
 					String s = el.getAsString();
 					if (/*Identifier.isValid(s)*/ true) { //The identifier class from retroEMI doesn't even check, just passes true so...
-						ResourceLocation id = new ResourceLocation(s);
+						ResourceLocation id = new ResourceLocation(s, false);
 						EmiRecipe recipe = EmiApi.getRecipeManager().getRecipe(id);
 						if (recipe != null) {
 							craftHistory.add(new EmiFavorite.Craftable(recipe));

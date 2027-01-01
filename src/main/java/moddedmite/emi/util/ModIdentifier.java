@@ -1,6 +1,6 @@
 package moddedmite.emi.util;
 
-import net.minecraft.ItemStack;
+import net.minecraft.item.ItemStack;
 import net.xiaoyu233.fml.api.block.IBlock;
 import net.xiaoyu233.fml.api.item.IItem;
 

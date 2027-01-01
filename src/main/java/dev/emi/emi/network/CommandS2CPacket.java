@@ -7,8 +7,8 @@ import dev.emi.emi.api.EmiApi;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.stack.EmiStack;
 import shims.java.net.minecraft.network.PacketByteBuf;
-import net.minecraft.EntityPlayer;
-import net.minecraft.ResourceLocation;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.ResourceLocation;
 
 public class CommandS2CPacket implements EmiPacket {
 	private final byte type;
@@ -25,7 +25,7 @@ public class CommandS2CPacket implements EmiPacket {
 		if (type == EmiCommands.VIEW_RECIPE || type == EmiCommands.TREE_GOAL || type == EmiCommands.TREE_RESOLUTION) {
 			String path = buf.readString();
 			String domain = buf.readString();
-			id = new ResourceLocation(path, domain);
+			id = new ResourceLocation(path, domain, false);
 		}
 		else {
 			id = null;

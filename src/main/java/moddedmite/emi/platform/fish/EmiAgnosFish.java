@@ -23,8 +23,20 @@ import it.unimi.dsi.fastutil.ints.IntLinkedOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntList;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import net.fabricmc.loader.api.ModContainer;
-import net.minecraft.*;
-import net.xiaoyu233.fml.FishModLoader;
+import net.minecraft.block.Block;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemPotion;
+import net.minecraft.item.ItemStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.potion.PotionEffect;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.inventory.Slot;
+import net.minecraft.util.StringTranslate;
+import net.minecraft.tileentity.TileEntityBrewingStand;
+import net.xiaoyu233.fml.FishLoader;
 
 import java.nio.file.Path;
 import java.util.*;
@@ -48,7 +60,7 @@ public class EmiAgnosFish extends EmiAgnos {
 	
 //	@Override
 //	protected String getModNameAgnos(String namespace) {
-//		Optional<ModContainer> container = FishModLoader.getModContainer(namespace);
+//		Optional<ModContainer> container = FishLoader.getModContainer(namespace);
 //		if (container.isPresent()) {
 //			return container.get().getMetadata().getName();
 //		}
@@ -69,11 +81,11 @@ public class EmiAgnosFish extends EmiAgnos {
 		}
 
 		// Default functionality
-		Optional<ModContainer> container = FishModLoader.getModContainer(namespace);
+		Optional<ModContainer> container = FishLoader.getModContainer(namespace);
 		if (container.isPresent()) {
 			return container.get().getMetadata().getName();
 		}
-		container = FishModLoader.getModContainer(namespace.replace('_', '-'));
+		container = FishLoader.getModContainer(namespace.replace('_', '-'));
 		if (container.isPresent()) {
 			return container.get().getMetadata().getName();
 		}
@@ -83,32 +95,32 @@ public class EmiAgnosFish extends EmiAgnos {
 
 	@Override
 	protected Path getConfigDirectoryAgnos() {
-		return FishModLoader.CONFIG_DIR.toPath();
+		return FishLoader.CONFIG_DIR.toPath();
 	}
 
 	@Override
 	protected boolean isDevelopmentEnvironmentAgnos() {
-		return FishModLoader.isDevelopmentEnvironment();
+		return FishLoader.isDevelopmentEnvironment();
 	}
 
 	@Override
 	protected boolean isModLoadedAgnos(String id) {
-		return FishModLoader.hasMod(id);
+		return FishLoader.hasMod(id);
 	}
 
 	@Override
 	protected List<String> getAllModNamesAgnos(String id) {
-		return FishModLoader.getModContainer(id).stream().map(c -> c.getMetadata().getName()).toList();
+		return FishLoader.getModContainer(id).stream().map(c -> c.getMetadata().getName()).toList();
 	}
 
 	@Override
 	protected List<String> getAllModAuthorsAgnos(String id) {
-		return FishModLoader.getModContainer(id).stream().flatMap(c -> c.getMetadata().getAuthors().stream()).map(p -> p.getName()).distinct().toList();
+		return FishLoader.getModContainer(id).stream().flatMap(c -> c.getMetadata().getAuthors().stream()).map(p -> p.getName()).distinct().toList();
 	}
 
 	@Override
 	protected List<EmiPluginContainer> getPluginsAgnos() {
-		List<EmiPluginContainer> plugins = new ArrayList<>(FishModLoader.getEntrypointContainers("emi", EmiPlugin.class).stream()
+		List<EmiPluginContainer> plugins = new ArrayList<>(FishLoader.getEntrypointContainers("emi", EmiPlugin.class).stream()
 				.map(p -> new EmiPluginContainer(p.getEntrypoint(), p.getProvider().getMetadata().getId())).toList());
 
 		boolean foundMITEPlugins = false;
@@ -135,7 +147,7 @@ public class EmiAgnosFish extends EmiAgnos {
 				return null;
 			}
 			if (!Runnable.class.isAssignableFrom(clazz)) {
-				EmiLog.warn("Registered emi entrypoint for fishmod {} does not implement Runnable (this is required for FishModLoader entrypoint compliance)");
+				EmiLog.warn("Registered emi entrypoint for fishmod {} does not implement Runnable (this is required for FishLoader entrypoint compliance)");
 				return null;
 			}
 			var inst = clazz.getConstructor().newInstance();
@@ -150,6 +162,8 @@ public class EmiAgnosFish extends EmiAgnos {
 
 	@Override
 	protected void addBrewingRecipesAgnos(EmiRegistry registry) {
+		FishRecipes.addBrewing(registry);
+		// R196 potion transformations are computed by the stand outside the Fish registry.
 		TileEntityBrewingStand tebs = new TileEntityBrewingStand();
 		List<Item> ingredience = Arrays.stream(Item.itemsList).filter(i -> i != null && i.isPotionIngredient()).toList();
 		
@@ -179,11 +193,16 @@ public class EmiAgnosFish extends EmiAgnos {
 			}
 		}
 		
+		var fishBrews = registry.getFishRecipeManager().getAllRecipesFor(net.minecraft.world.item.crafting.RecipeType.BREWING);
 		for (Map.Entry<InputPair, Prototype> en : recipes.entrySet()) {
 			InputPair i = en.getKey();
+			if (!fishBrews.isEmpty()) {
+				var input = new net.minecraft.world.item.crafting.BrewingInput(i.potion().toStack(), i.ingredient().toStack());
+				if (fishBrews.stream().anyMatch(holder -> holder.value().matches(input))) continue;
+			}
 			registry.addRecipe(new EmiBrewingRecipe(EmiStack.of(i.potion()), EmiStack.of(i.ingredient()), EmiStack.of(en.getValue()),
 					new ResourceLocation("brewing", "/" + SyntheticIdentifier.describe(i.potion()) + "/" + SyntheticIdentifier.describe(i.ingredient()) + "/" +
-							SyntheticIdentifier.describe(en.getValue()))));
+							SyntheticIdentifier.describe(en.getValue()), false)));
 		}
 		// Vanilla potion entries have different meta from brewable potions (!)
 		// Remove all those uncraftable potions from the index

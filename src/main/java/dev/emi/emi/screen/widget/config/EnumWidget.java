@@ -8,7 +8,7 @@ import dev.emi.emi.screen.ConfigScreen.Mutator;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
 import shims.java.net.minecraft.client.gui.widget.ButtonWidget;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.Minecraft;
+import net.minecraft.client.Minecraft;
 
 import java.util.List;
 import java.util.function.Consumer;

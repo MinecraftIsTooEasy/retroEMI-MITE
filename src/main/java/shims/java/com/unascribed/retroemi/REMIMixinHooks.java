@@ -1,18 +1,22 @@
 package shims.java.com.unascribed.retroemi;
 
-import dev.emi.emi.api.EmiApi;
+import moddedmite.emi.platform.fish.FishRecipes;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.runtime.EmiDrawContext;
 import dev.emi.emi.runtime.EmiSidebars;
 import dev.emi.emi.screen.EmiScreenManager;
 import dev.emi.emi.search.EmiSearch;
-import moddedmite.emi.api.EMICraftingManager;
-import moddedmite.emi.api.EMIGuiContainerCreative;
-import shims.java.net.minecraft.util.SyntheticIdentifier;
-import net.minecraft.*;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.inventory.IInventory;
+import net.minecraft.inventory.InventoryCrafting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.inventory.Slot;
+import net.minecraft.inventory.SlotCrafting;
+import net.minecraft.world.World;
 
-import java.util.List;
 
 import static org.lwjgl.opengl.GL11.glColor4f;
 
@@ -31,29 +35,6 @@ public class REMIMixinHooks {
 	}
 
 	//GuiContainer
-	public static void renderBackground(int par1, int par2) {
-		EmiDrawContext context = EmiDrawContext.instance();
-		EmiScreenManager.drawBackground(context, par1, par2, minecraft.timer.renderPartialTicks);
-	}
-
-	public static void renderForegroundPre(int par1, int par2, Minecraft mc) {
-		GuiContainer screen = (GuiContainer) mc.currentScreen;
-		EmiDrawContext context = EmiDrawContext.instance();
-		context.push();
-		context.matrices().translate(-((EMIGuiContainerCreative) screen).getGuiLeft(), -((EMIGuiContainerCreative) screen).getGuiTop(), 0.0);
-		EmiScreenManager.render(context, par1, par2, minecraft.timer.renderPartialTicks);
-		context.pop();
-	}
-
-	public static void renderForegroundPost(int par1, int par2, Minecraft mc) {
-		GuiContainer screen = (GuiContainer) mc.currentScreen;
-		EmiDrawContext context = EmiDrawContext.instance();
-		context.push();
-		context.matrices().translate(-((EMIGuiContainerCreative) screen).getGuiLeft(), -((EMIGuiContainerCreative) screen).getGuiTop(), 0.0);
-		EmiScreenManager.drawForeground(context, par1, par2, minecraft.timer.renderPartialTicks);
-		context.pop();
-	}
-
 	public static void drawSlot(Slot slot) {
 		EmiDrawContext context = EmiDrawContext.instance();
 		if (EmiScreenManager.search.highlight) {
@@ -73,18 +54,8 @@ public class REMIMixinHooks {
 		if (world.isRemote) {
 			try {
 				InventoryCrafting inv = (InventoryCrafting) craftMatrix;
-				Minecraft client = Minecraft.getMinecraft();
-				List<IRecipe> list = ((EMICraftingManager)CraftingManager.getInstance()).getRecipes();
-				for (var r : list) {
-					if (r.matches(inv, client.theWorld)) {
-						ResourceLocation id = new SyntheticIdentifier(r);
-						EmiRecipe recipe = EmiApi.getRecipeManager().getRecipe(id);
-						if (recipe != null) {
-							EmiSidebars.craft(recipe);
-							return;
-						}
-					}
-				}
+				EmiRecipe recipe = FishRecipes.matching(inv);
+				if (recipe != null) EmiSidebars.craft(recipe);
 			} catch (Throwable t) {}
 		}
 	}

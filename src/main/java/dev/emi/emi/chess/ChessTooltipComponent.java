@@ -4,7 +4,7 @@ import dev.emi.emi.EmiRenderHelper;
 import dev.emi.emi.runtime.EmiDrawContext;
 import dev.emi.emi.screen.tooltip.EmiTooltipComponent;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.FontRenderer;
+import net.minecraft.client.gui.FontRenderer;
 
 class ChessTooltipComponent implements EmiTooltipComponent {
 	private final ChessPiece dragged, hovered;

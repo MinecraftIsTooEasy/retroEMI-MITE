@@ -1,7 +1,7 @@
 package shims.java.net.minecraft.network;
 
-import net.minecraft.ItemStack;
-import net.minecraft.Packet;
+import net.minecraft.item.ItemStack;
+import net.minecraft.network.packet.Packet;
 
 import java.io.DataInputStream;
 import java.io.DataOutputStream;

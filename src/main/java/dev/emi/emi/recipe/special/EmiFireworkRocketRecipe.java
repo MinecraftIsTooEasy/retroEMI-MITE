@@ -7,7 +7,12 @@ import dev.emi.emi.api.widget.GeneratedSlotWidget;
 import dev.emi.emi.api.widget.SlotWidget;
 import shims.java.net.minecraft.item.DyeItem;
 import shims.java.net.minecraft.util.DyeColor;
-import net.minecraft.*;
+import net.minecraft.world.Explosion;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraft.util.ResourceLocation;
 
 import java.util.List;
 import java.util.Random;

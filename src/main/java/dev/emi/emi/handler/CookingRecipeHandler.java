@@ -4,8 +4,8 @@ import com.google.common.collect.Lists;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.recipe.handler.StandardRecipeHandler;
-import net.minecraft.ContainerFurnace;
-import net.minecraft.Slot;
+import net.minecraft.inventory.ContainerFurnace;
+import net.minecraft.inventory.Slot;
 
 import java.util.List;
 

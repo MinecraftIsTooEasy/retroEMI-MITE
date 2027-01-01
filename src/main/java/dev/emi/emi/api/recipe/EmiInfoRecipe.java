@@ -7,8 +7,8 @@ import dev.emi.emi.api.widget.WidgetHolder;
 import moddedmite.emi.util.MinecraftServerHelper;
 import shims.java.net.minecraft.text.OrderedText;
 import shims.java.net.minecraft.text.Text;
-import net.minecraft.Minecraft;
-import net.minecraft.ResourceLocation;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;

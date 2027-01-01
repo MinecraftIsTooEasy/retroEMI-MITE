@@ -1,17 +1,12 @@
 package moddedmite.emi.util;
 
-import net.minecraft.server.MinecraftServer;
+import net.fabricmc.api.EnvType;
+import net.xiaoyu233.fml.FishLoader;
 
-import java.io.File;
-
-public abstract class MinecraftServerHelper extends MinecraftServer {
-    public static boolean isServer = false;
-
-    public MinecraftServerHelper(File par1File) {
-        super(par1File);
-    }
+public final class MinecraftServerHelper {
+    private MinecraftServerHelper() {}
 
     public static boolean isServer() {
-        return isServer;
+        return FishLoader.getEnvironmentType() == EnvType.SERVER;
     }
 }

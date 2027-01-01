@@ -2,23 +2,25 @@ package shims.java.com.unascribed.retroemi;
 
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
-import dev.emi.emi.input.EmiInput;
 import dev.emi.emi.runtime.EmiDrawContext;
-import dev.emi.emi.runtime.EmiLog;
 import dev.emi.emi.screen.EmiScreen;
-import dev.emi.emi.screen.EmiScreenManager;
-import moddedmite.emi.api.EMIGuiContainerCreative;
-import moddedmite.emi.util.MinecraftServerHelper;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipBackgroundRenderer;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipComponent;
 import shims.java.net.minecraft.client.gui.tooltip.TooltipPositioner;
 import shims.java.net.minecraft.client.util.math.Vec2i;
 import shims.java.net.minecraft.tag.WildcardItemTag;
-import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
-import it.unimi.dsi.fastutil.ints.IntSet;
-import net.minecraft.*;
-import org.lwjgl.input.Keyboard;
-import org.lwjgl.input.Mouse;
+import net.minecraft.block.Block;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.item.ItemPotion;
+import net.minecraft.item.ItemStack;
+import net.minecraft.client.Minecraft;
+import net.minecraft.potion.PotionEffect;
+import net.minecraft.client.renderer.entity.RenderItem;
+import net.minecraft.util.StringTranslate;
+import net.minecraft.client.renderer.Tessellator;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -29,19 +31,18 @@ import static org.lwjgl.opengl.GL11.*;
 
 
 public class RetroEMI {
-	public static final RetroEMI instance = new RetroEMI();
-	public final RenderItem itemRenderer;
-	
 	private static final List<Runnable> tickQueue = new ArrayList<>();
-	
-	private RetroEMI() {
-		if (!MinecraftServerHelper.isServer()) {
-			itemRenderer = new RenderItem();
-		} else {
-			itemRenderer = null;
-		}
+
+	// RenderBlocks captures Minecraft.getMinecraft() in its constructor. Fish loads
+	// the common helpers before the client singleton is ready.
+	private static class ClientRenderer {
+		private static final RenderItem INSTANCE = new RenderItem();
 	}
-	
+
+	public static RenderItem itemRenderer() {
+		return ClientRenderer.INSTANCE;
+	}
+
 	public static boolean isSideLit(ItemStack item) {
 		if (item.itemID < Block.blocksList.length) {
 			Block b = Block.blocksList[item.itemID];
@@ -130,7 +131,7 @@ public class RetroEMI {
 	}
 	
 	public static boolean canCombine(ItemStack a, ItemStack b) {
-		return a == null || b == null ? a == b : a.isItemEqual(b) && ItemStack.areItemStackTagsEqual(a, b);
+		return a == null || b == null ? a == b : a.itemID == b.itemID && a.getItemDamage() == b.getItemDamage() && ItemStack.areItemStackTagsEqual(a, b);
 	}
 	
 	public static void renderModernTooltip(GuiScreen screen, List<TooltipComponent> components, int x, int y, int maxWidth, TooltipPositioner positioner) {
@@ -191,100 +192,27 @@ public class RetroEMI {
 				
 				@Override
 				public int emi$getLeft() {
-					return ((EMIGuiContainerCreative)hs).getGuiLeft();
+					return hs.guiLeft;
 				}
 				
 				@Override
 				public int emi$getRight() {
-					return ((EMIGuiContainerCreative)hs).getGuiLeft() + ((EMIGuiContainerCreative)hs).getxSize();
+					return hs.guiLeft + hs.xSize;
 				}
 				
 				@Override
 				public int emi$getTop() {
-					return ((EMIGuiContainerCreative)hs).getGuiTop();
+					return hs.guiTop;
 				}
 				
 				@Override
 				public int emi$getBottom() {
-					return ((EMIGuiContainerCreative)hs).getGuiTop() + ((EMIGuiContainerCreative)hs).getySize();
+					return hs.guiTop + hs.ySize;
 				}
 				
 			};
 		}
 		return screen;
-	}
-	
-	public static final IntSet heldButtons = new IntOpenHashSet();
-	
-	public static boolean handleMouseInput() {
-		try {
-			Minecraft client = Minecraft.getMinecraft();
-			GuiScreen screen = client.currentScreen;
-			if (screen instanceof GuiContainer hs) {
-				ScaledResolution sr = new ScaledResolution(client.gameSettings, client.displayWidth, client.displayHeight);
-				double xScale = (sr.getScaledWidth_double() / client.displayWidth);
-				double yScale = (sr.getScaledHeight_double() / client.displayHeight);
-				double mx = Mouse.getEventX() * xScale;
-				double my = (client.displayHeight - Mouse.getEventY()) * yScale;
-				int button = Mouse.getEventButton();
-				if (button == -1) {
-					for (Integer btn : heldButtons) {
-						if (EmiScreenManager.mouseDragged(mx, my, btn, Mouse.getDX() * xScale, Mouse.getDY() * -yScale)) {
-							return true;
-						}
-					}
-				} else {
-					if (Mouse.getEventButtonState()) {
-						heldButtons.add(button);
-						if (EmiScreenManager.mouseClicked(mx, my, button)) {
-							return true;
-						}
-					}
-					else {
-						heldButtons.remove(button);
-						if (EmiScreenManager.mouseReleased(mx, my, button)) {
-							return true;
-						}
-					}
-				}
-				int dwheel = Mouse.getEventDWheel();
-				if (dwheel != 0) {
-					if (EmiScreenManager.mouseScrolled(mx, my, dwheel / 120D)) {
-						return true;
-					}
-				}
-			}
-		} catch (Exception e) {
-			EmiLog.error("Error while handling mouse event", e);
-		}
-		return false;
-	}
-	
-	public static boolean handleKeyboardInput() {
-		try {
-			GuiScreen screen = Minecraft.getMinecraft().currentScreen;
-			int k = Keyboard.getEventKey();
-			char c = Keyboard.getEventCharacter();
-			if (screen instanceof GuiContainer) {
-				if (Keyboard.getEventKeyState() || k == 0 && Character.isDefined(c)) {
-					if (Keyboard.getEventCharacter() != 0 && !Character.isISOControl(Keyboard.getEventCharacter())) {
-						if (EmiScreenManager.search.charTyped(Keyboard.getEventCharacter(), EmiInput.getCurrentModifiers())) {
-							return true;
-						}
-					}
-					if (EmiScreenManager.keyPressed(Keyboard.getEventKey() , 0, EmiInput.getCurrentModifiers())) {
-						return true;
-					}
-				} else {
-					//					if (EmiScreenManager.keyReleased(Keyboard.getEventKey(), 0, EmiInput.getCurrentModifiers())) {
-					//						return true;
-					//					}
-				}
-			}
-		} catch (Exception e) {
-			EmiLog.error("Error while handling key press", e);
-		}
-		return false;
 	}
 	
 	public static EmiIngredient wildcardIngredient(ItemStack stack) {
@@ -309,14 +237,6 @@ public class RetroEMI {
 			}
 		}
 		return EmiStack.of(stack);
-	}
-	
-	public static String compactify(ResourceLocation id) {
-		// 1.4 limits channel length to 20 chars, but all strings in the protocol are UTF-16
-		// so this doesn't cost anything extra - same trick used by UpsilonFixes
-		
-		// Is this necessary? -Bagel
-		return id.toString().replace("emi:", "ē").replace("_", "");
 	}
 	
 	public static String translate(String s) {

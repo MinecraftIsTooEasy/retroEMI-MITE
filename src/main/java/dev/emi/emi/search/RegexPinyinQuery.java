@@ -2,11 +2,10 @@ package dev.emi.emi.search;
 
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.config.EmiConfig;
-import net.minecraft.Minecraft;
-import net.xiaoyu233.fml.FishModLoader;
+import net.minecraft.client.Minecraft;
+import net.xiaoyu233.fml.FishLoader;
 
 import java.util.Objects;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class RegexPinyinQuery extends Query {
@@ -27,16 +26,15 @@ public class RegexPinyinQuery extends Query {
         if (this.pattern == null) {
             return false;
         }
-        Matcher m = null;
-        if (m == null)
-            return false;
-        if (FishModLoader.hasMod("pinin") && EmiConfig.searchNameByPinyin && Objects.equals(Minecraft.theMinecraft.gameSettings.language, "zh_CN")) {
+        String text = PinyinQuery.getText(stack).getString();
+        if (FishLoader.hasMod("pinin") && EmiConfig.searchNameByPinyin && Objects.equals(Minecraft.theMinecraft.gameSettings.language, "zh_CN")) {
             try {
-                m = this.pattern.matcher(me.towdium.pinin.PinyinMatch.toPinyin(PinyinQuery.getText(stack).getString()));
-            }
-            catch (Exception ignored) {
+                text = (String) Class.forName("me.towdium.pinin.PinyinMatch")
+                        .getMethod("toPinyin", String.class).invoke(null, text);
+            } catch (ReflectiveOperationException ignored) {
+                // Fall back to the original item name.
             }
         }
-        return m.find();
+        return pattern.matcher(text).find();
     }
 }

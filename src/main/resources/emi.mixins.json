@@ -7,33 +7,13 @@
   "client": [
     "client.EntityRendererMixin",
     "client.FontRendererMixin",
-    "client.GuiContainerCreativeMixin",
     "client.GuiContainerMixin",
-    "client.GuiScreenMixin",
-    "client.GuiTextFieldMixin",
-    "client.InventoryEffectRendererMixin",
-    "client.MinecraftMixin",
-    "client.RenderBlockMixin",
-    "client.ResourceLocationMixin",
-    "packet.NetClientHandlerMixin"
+    "client.MinecraftMixin"
   ],
   "mixins": [
-    "block.BlockMixin",
-    "crafting.CraftingManagerMixin",
-    "crafting.InventoryCraftingMixin",
     "inventory.SlotCraftingMixin",
     "inventory.SlotMixin",
-    "item.ItemMixin",
-    "item.ItemStackMixin",
-    "packet.NetServerHandlerMixin",
-    "recipe.IRecipeMixin",
-    "recipe.RecipesMITEMixin",
-    "recipe.ShapedRecipesMixin",
-    "recipe.ShapelessRecipesMixin",
-    "server.MinecraftServerMixin",
-    "server.PlayerControllerMPMixin",
-    "server.ServerConfigurationManagerMixin",
-    "world.WorldMixin"
+    "recipe.RecipesMITEMixin"
   ],
   "injectors": {
     "defaultRequire": 1

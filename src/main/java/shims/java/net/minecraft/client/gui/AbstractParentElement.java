@@ -1,6 +1,6 @@
 package shims.java.net.minecraft.client.gui;
 
-import net.minecraft.Gui;
+import net.minecraft.client.gui.Gui;
 import org.jetbrains.annotations.Nullable;
 
 public abstract class AbstractParentElement
